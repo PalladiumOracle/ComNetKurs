@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "node_id": "dcbc58ca3204e6be06a2f946b669ac15b3158c5ebe28152e9a98e171da624d14",
+    "host": "127.0.0.1",
+    "port": 5201
+  },
+  {
+    "node_id": "92d445edc09b5c71240ea141758c748cbe06f2eed84c05adb9f952d30e79d888",
+    "host": "127.0.0.1",
+    "port": 5203
+  },
+  {
+    "node_id": "039b2f01cce3d6a6ac55a121450c588f55f15254521800d3aea2e894a0d4a5f6",
+    "host": "127.0.0.1",
+    "port": 5202
+  },
+  {
+    "node_id": "05034f4353430f44633c8619616f6fcc586a0322e03f5b6207f33a7f4c08bb8e",
+    "host": "127.0.0.1",
+    "port": 5204
+  }
+]

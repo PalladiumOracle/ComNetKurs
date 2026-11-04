@@ -1,6 +1,7 @@
 from __future__ import annotations
 import logging
 import time
+import hashlib
 from dataclasses import dataclass, field
 from p2p.dht.xor import bucket_index, xor_distance
 
@@ -73,6 +74,10 @@ class RoutingTable:
     def add_contact(self, contact: Contact) -> tuple[str, Contact | None]:
         if contact.node_id == self.local_id:
             return ("self", None)
+
+        expected_id = hashlib.sha256(contact.public_key).digest()
+        if expected_id != contact.node_id:
+            return ("bad_key", None)
 
         idx = bucket_index(self.local_id, contact.node_id)
         bucket = self._bucket(idx)

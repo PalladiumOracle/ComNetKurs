@@ -6,7 +6,8 @@ from p2p.protocol.decoder import StreamDecoder
 from p2p.protocol.frame import Frame
 
 logger = logging.getLogger(__name__)
-FrameHandler = Callable[[Frame], Awaitable[Frame | None]]
+FrameHandler = Callable[[Frame, tuple[str, int]], Awaitable[Frame | None]]
+
 _READ_CHUNK_SIZE = 4096
 
 async def start_server(
@@ -22,7 +23,7 @@ async def start_server(
         reader: asyncio.StreamReader,
         writer: asyncio.StreamWriter,
     ) -> None:
-        peer = writer.get_extra_info("peername")
+        peer = writer.get_extra_info("peername") # (host, port)
         logger.info("Соединение установлено: %s", peer)
         decoder = StreamDecoder(max_frame_payload=max_frame_payload)
 
@@ -54,12 +55,13 @@ async def start_server(
                         frame.header.payload_length,
                     )
                     try:
-                        response = await on_frame(frame)
+                        response = await on_frame(frame, peer)
                     except Exception as exc:
                         logger.exception(
                             "Ошибка в обработчике кадра от %s: %s", peer, exc
                         )
-                        continue  
+                        continue
+
                     if response is not None:
                         writer.write(response.encode())
                         await writer.drain()
@@ -111,9 +113,7 @@ async def connect_and_send(
         while True:
             remaining = deadline - loop.time()
             if remaining <= 0:
-                logger.warning(
-                    "Тайм-аут ожидания правильного ответа от %s:%d", host, port
-                )
+                logger.warning("Тайм-аут ожидания ответа от %s:%d", host, port)
                 return None
 
             try:
@@ -121,13 +121,11 @@ async def connect_and_send(
                     reader.read(_READ_CHUNK_SIZE), timeout=remaining,
                 )
             except asyncio.TimeoutError:
-                logger.warning(
-                    "Тайм-аут ожидания правильного ответа от %s:%d", host, port
-                )
+                logger.warning("Тайм-аут ожидания ответа от %s:%d", host, port)
                 return None
 
             if not data:
-                logger.warning("Соединение закрыто до получения правильного ответа")
+                logger.warning("Соединение закрыто до получения ответа")
                 return None
 
             try:
@@ -138,16 +136,10 @@ async def connect_and_send(
 
             for resp in frames:
                 if expected_request_id is None or resp.header.request_id == expected_request_id:
-                    logger.info(
-                        "Принят ответ: request_id=%d, type=%d",
-                        resp.header.request_id, resp.header.type,
-                    )
+                    logger.info("Принят ответ: request_id=%d, type=%d", resp.header.request_id, resp.header.type)
                     return resp
                 else:
-                    logger.warning(
-                        "Ответ отклонён: request_id=%d, ожидался %d",
-                        resp.header.request_id, expected_request_id,
-                    )
+                    logger.warning("Ответ отклонён: request_id=%d, ожидался %d", resp.header.request_id, expected_request_id)
     finally:
         writer.close()
         try:
