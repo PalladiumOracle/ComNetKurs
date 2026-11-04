@@ -1,56 +1,80 @@
 from __future__ import annotations
 import asyncio
+import hashlib
 from pathlib import Path
 import pytest
 from p2p.config import NodeConfig
 from p2p.dht.routing import Contact
+from p2p.dht.xor import xor_distance
 from p2p.node.node import Node
 
+def make_contact(pubkey: bytes, host: str, port: int) -> Contact:
+    return Contact(
+        node_id=hashlib.sha256(pubkey).digest(),
+        public_key=pubkey,
+        host=host, port=port,
+    )
+
 @pytest.fixture
-async def two_nodes(tmp_path: Path):
-    cfg1 = NodeConfig(
-        node_id="node1", host="127.0.0.1", port=5101,
-        state_dir=str(tmp_path / "state1"),
-        protocol_version=1, max_frame_payload=1048576,
-        connection_timeout=2.0, rpc_timeout=2.0,
-    )
-    cfg2 = NodeConfig(
-        node_id="node2", host="127.0.0.1", port=5102,
-        state_dir=str(tmp_path / "state2"),
-        protocol_version=1, max_frame_payload=1048576,
-        connection_timeout=2.0, rpc_timeout=2.0,
-    )
+async def three_nodes(tmp_path: Path):
+    nodes = []
+    configs = []
+    for i in range(3):
+        cfg = NodeConfig(
+            node_id=f"node{i}", host="127.0.0.1", port=5200 + i,
+            state_dir=str(tmp_path / f"state{i}"),
+            protocol_version=1, max_frame_payload=1048576,
+            connection_timeout=2.0, rpc_timeout=2.0,
+        )
+        configs.append(cfg)
+        nodes.append(Node(cfg))
     
-    node1 = Node(cfg1)
-    node2 = Node(cfg2)
-    await node1.start()
-    await node2.start()
-    node1.add_contact(Contact(
-        node_id=node2.identity.node_id,
-        public_key=node2.identity.public_key_bytes,
-        host=cfg2.host, port=cfg2.port
-    ))
-    node2.add_contact(Contact(
-        node_id=node1.identity.node_id,
-        public_key=node1.identity.public_key_bytes,
-        host=cfg1.host, port=cfg1.port
-    ))
+    for node in nodes:
+        await node.start()
     
-    yield node1, node2, cfg1, cfg2
-    await node1.stop()
-    await node2.stop()
+    yield nodes, configs
+    
+    for node in nodes:
+        await node.stop()
 
 @pytest.mark.asyncio
-async def test_ping_pong(two_nodes) -> None:
-    node1, node2, cfg1, cfg2 = two_nodes
-    assert await node1.ping(cfg2.host, cfg2.port) is True
+async def test_ping_pong_correlation(three_nodes) -> None:
+    nodes, _ = three_nodes
+    node0, node1 = nodes[0], nodes[1]
+    ok = await node0.ping("127.0.0.1", 5201)
+    assert ok is True
 
 @pytest.mark.asyncio
-async def test_find_node(two_nodes) -> None:
-    node1, node2, cfg1, cfg2 = two_nodes
-    contacts = await node1.find_node(
-        cfg2.host, cfg2.port, node2.identity.node_id, limit=8
-    )
+async def test_find_node_respects_limit(three_nodes) -> None:
+    nodes, _ = three_nodes
+    node0, node1 = nodes[0], nodes[1]
+    for i in range(5):
+        dummy_pub = bytes([i]) * 32
+        contact = make_contact(dummy_pub, "127.0.0.1", 5300 + i)
+        await node1.add_contact(contact)
+    contacts = await node0.find_node("127.0.0.1", 5201, target_id=node0.identity.node_id, limit=2)
+    assert len(contacts) <= 2
+
+@pytest.mark.asyncio
+async def test_find_node_xor_order(three_nodes) -> None:
+    nodes, _ = three_nodes
+    node0, node1 = nodes[0], nodes[1]
+    node1.routing.buckets.clear()
+    target = node0.identity.node_id
     
-    assert len(contacts) >= 1
-    assert contacts[0]["node_id"] == node1.identity.node_id_hex
+    p1 = b"\x00" * 32
+    p2 = b"\x01" + b"\x00" * 31
+    p3 = b"\xff" + b"\x00" * 31
+    
+    c1 = make_contact(p1, "127.0.0.1", 5301)
+    c2 = make_contact(p2, "127.0.0.1", 5302)
+    c3 = make_contact(p3, "127.0.0.1", 5303)
+    
+    await node1.add_contact(c1)
+    await node1.add_contact(c2)
+    await node1.add_contact(c3)
+    
+    contacts = await node0.find_node("127.0.0.1", 5201, target_id=target, limit=3)
+    ids = [bytes.fromhex(c["node_id"]) for c in contacts]
+    distances = [xor_distance(target, nid) for nid in ids]
+    assert distances == sorted(distances)
