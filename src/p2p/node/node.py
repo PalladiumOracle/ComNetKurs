@@ -26,6 +26,7 @@ from p2p.transport.connection import connect_and_send, start_server
 from p2p.dht.record import NodeRecord
 from p2p.dht.validation import ValidationError, validate_record
 
+
 logger = logging.getLogger(__name__)
 
 class Node:
@@ -339,3 +340,47 @@ class Node:
         if resp and resp.header.type == FRAME_TYPE_FIND_VALUE_RESPONSE:
             return json.loads(resp.payload.decode("utf-8"))
         return {"status": "error"}
+
+    async def store_replicated(
+        self, record: NodeRecord, r: int = 3,
+    ) -> int:
+        owner_id = record.owner_id
+        closest = self.routing.closest(owner_id, limit=r)
+        if not closest:
+            logger.warning("Узел %s: нет контактов для репликации", self.config.node_id)
+            return 0
+
+        logger.info(
+            "Узел %s: репликация записи %s на %d узлов",
+            self.config.node_id, owner_id.hex()[:8], len(closest),
+        )
+        for c in closest:
+            logger.info(
+                "  Хранитель: %s @ %s:%d",
+                c.node_id_hex[:8], c.host, c.port,
+            )
+
+        results = await asyncio.gather(
+            *[self.store_record(c.host, c.port, record) for c in closest],
+            return_exceptions=True,
+        )
+        
+        ok_count = 0
+        for i, res in enumerate(results):
+            if isinstance(res, Exception):
+                logger.warning(
+                    "Хранитель %s: ошибка %s",
+                    closest[i].node_id_hex[:8], res,
+                )
+            elif res is True:
+                ok_count += 1
+            else:
+                logger.warning(
+                    "Хранитель %s: отказ",
+                    closest[i].node_id_hex[:8],
+                )
+        logger.info(
+            "Узел %s: репликация %s - %d/%d подтверждений",
+            self.config.node_id, owner_id.hex()[:8], ok_count, len(closest),
+        )
+        return ok_count
