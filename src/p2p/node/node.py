@@ -2,6 +2,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+from p2p.dht.xor import bucket_index
 from typing import Optional
 from p2p.config import NodeConfig
 from p2p.dht.routing import Contact, RoutingTable
@@ -91,7 +92,7 @@ class Node:
                     logger.warning("Узел %s: ОТКЛОНЁН sender с неверным ключом (NodeID=%s)", 
                                    self.config.node_id, sender["node_id"][:8])
                 else:
-                logger.debug("Узел %s: добавлен sender %s (%s)", self.config.node_id, sender["node_id"][:8], status)
+                    logger.debug("Узел %s: добавлен sender %s (%s)", self.config.node_id, sender["node_id"][:8], status)
             except Exception as exc:
                 logger.warning("Узел %s: ошибка добавления sender: %s", self.config.node_id, exc)
 
@@ -189,5 +190,30 @@ class Node:
             return json.loads(resp.payload.decode("utf-8")).get("text")
         return None
 
-    def add_contact(self, contact: Contact) -> None:
-        self.routing.add_contact(contact)
+    async def add_contact(self, contact: Contact) -> str:
+        status, lru = self.routing.add_contact(contact)
+
+        if status == "full":
+            assert lru is not None
+            logger.info(
+                "Узел %s: bucket полон, PING LRU %s:%d",
+                self.config.node_id, lru.host, lru.port,
+            )
+            alive = await self.ping(lru.host, lru.port)
+            if alive:
+                logger.info(
+                    "Узел %s: LRU жив, новый контакт %s отклонён",
+                    self.config.node_id, contact.node_id_hex[:8],
+                )
+                return "rejected"
+            else:
+                logger.warning(
+                    "Узел %s: LRU мёртв, заменяем на %s",
+                    self.config.node_id, contact.node_id_hex[:8],
+                )
+                idx = bucket_index(self.identity.node_id, contact.node_id)
+                bucket = self.routing._bucket(idx)
+                bucket.replace_lru(contact)
+                return "replaced"
+
+        return status

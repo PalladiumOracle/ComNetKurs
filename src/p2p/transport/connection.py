@@ -94,9 +94,13 @@ async def connect_and_send(
     expected_request_id: int | None = None,
 ) -> Frame | None:
     logger.info("Подключение к %s:%d", host, port)
-    reader, writer = await asyncio.wait_for(
-        asyncio.open_connection(host, port), timeout=connection_timeout
-    )
+    try:
+        reader, writer = await asyncio.wait_for(
+            asyncio.open_connection(host, port), timeout=connection_timeout
+        )
+    except (asyncio.TimeoutError, ConnectionRefusedError, OSError) as exc:
+        logger.warning("Не удалось подключиться к %s:%d: %s", host, port, exc)
+        return None
     decoder = StreamDecoder(max_frame_payload=max_frame_payload)
     try:
         writer.write(frame.encode())
