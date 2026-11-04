@@ -1,0 +1,12 @@
+[
+  {
+    "node_id": "ef7c664d683672a9cd0d0a22acd7fafd4c214ebf554fcf40300a3a61ba5ec8da",
+    "host": "127.0.0.1",
+    "port": 5501
+  },
+  {
+    "node_id": "4aee5c842a710496bd70ad080ef84a2d295997d67166079ef3e72f93a9be7e41",
+    "host": "127.0.0.1",
+    "port": 5503
+  }
+]

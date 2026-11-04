@@ -1,0 +1,167 @@
+2026-11-05 01:08:14 [INFO] p2p.identity.identity: Создание новой идентичности в C:\project\ComNetKurs\data\state\e2_ring_node0
+2026-11-05 01:08:14 [INFO] p2p.identity.identity: NodeID: 9611814db8d8034457e605f115eaa6f61eed729a45aef8beb1724456f9d9d333
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node0: NodeID=9611814db8d8034457e605f115eaa6f61eed729a45aef8beb1724456f9d9d333
+2026-11-05 01:08:14 [INFO] p2p.identity.identity: Создание новой идентичности в C:\project\ComNetKurs\data\state\e2_ring_node1
+2026-11-05 01:08:14 [INFO] p2p.identity.identity: NodeID: ef7c664d683672a9cd0d0a22acd7fafd4c214ebf554fcf40300a3a61ba5ec8da
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node1: NodeID=ef7c664d683672a9cd0d0a22acd7fafd4c214ebf554fcf40300a3a61ba5ec8da
+2026-11-05 01:08:14 [INFO] p2p.identity.identity: Создание новой идентичности в C:\project\ComNetKurs\data\state\e2_ring_node2
+2026-11-05 01:08:14 [INFO] p2p.identity.identity: NodeID: bef01ce13bf94097da3457554aceb671047f52b97437ad5723401bfad518a28c
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node2: NodeID=bef01ce13bf94097da3457554aceb671047f52b97437ad5723401bfad518a28c
+2026-11-05 01:08:14 [INFO] p2p.identity.identity: Создание новой идентичности в C:\project\ComNetKurs\data\state\e2_ring_node3
+2026-11-05 01:08:14 [INFO] p2p.identity.identity: NodeID: 4aee5c842a710496bd70ad080ef84a2d295997d67166079ef3e72f93a9be7e41
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node3: NodeID=4aee5c842a710496bd70ad080ef84a2d295997d67166079ef3e72f93a9be7e41
+2026-11-05 01:08:14 [INFO] p2p.identity.identity: Создание новой идентичности в C:\project\ComNetKurs\data\state\e2_ring_node4
+2026-11-05 01:08:14 [INFO] p2p.identity.identity: NodeID: a409b5bbdc9b6dd73b941f5d54d3149f4ea861c2623d9330073c73fe7b1a46a5
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node4: NodeID=a409b5bbdc9b6dd73b941f5d54d3149f4ea861c2623d9330073c73fe7b1a46a5
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Сервер запущен на 127.0.0.1:5500
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node0 запущен на 127.0.0.1:5500
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Сервер запущен на 127.0.0.1:5501
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node1 запущен на 127.0.0.1:5501
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Сервер запущен на 127.0.0.1:5502
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node2 запущен на 127.0.0.1:5502
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Сервер запущен на 127.0.0.1:5503
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node3 запущен на 127.0.0.1:5503
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Сервер запущен на 127.0.0.1:5504
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node4 запущен на 127.0.0.1:5504
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5504
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65252)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=5, request_id=1, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=5, request_id=1, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node4: получен PING
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=6, request_id=1, payload=16 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=1, type=6
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5501
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65252)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65252) закрыто
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65253)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=5, request_id=2, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=5, request_id=2, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node1: получен PING
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=6, request_id=2, payload=16 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=2, type=6
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5500
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65253)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65253) закрыто
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65254)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=5, request_id=1, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=5, request_id=1, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node0: получен PING
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=6, request_id=1, payload=16 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=1, type=6
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5502
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65254)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65254) закрыто
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65255)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=5, request_id=2, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=5, request_id=2, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node2: получен PING
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=6, request_id=2, payload=16 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=2, type=6
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5501
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65255)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65255) закрыто
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=5, request_id=1, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65256)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=5, request_id=1, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node1: получен PING
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=6, request_id=1, payload=16 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=1, type=6
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5503
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65256)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65256) закрыто
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=5, request_id=2, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65257)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=5, request_id=2, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node3: получен PING
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=6, request_id=2, payload=16 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=2, type=6
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5502
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65257)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65257) закрыто
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=5, request_id=1, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65258)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=5, request_id=1, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node2: получен PING
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=6, request_id=1, payload=16 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=1, type=6
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5504
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65258)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65258) закрыто
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=5, request_id=2, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65259)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=5, request_id=2, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node4: получен PING
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=6, request_id=2, payload=16 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=2, type=6
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5503
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65259)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65259) закрыто
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=5, request_id=1, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65260)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=5, request_id=1, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node3: получен PING
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=6, request_id=1, payload=16 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=1, type=6
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5500
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65260)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65260) закрыто
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65261)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=5, request_id=2, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=5, request_id=2, payload=224 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node0: получен PING
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=6, request_id=2, payload=16 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=2, type=6
+2026-11-05 01:08:14 [INFO] p2p.dht.lookup: Lookup итерация 1: опрашивается 2 узлов
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5500
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5502
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65261)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65261) закрыто
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65262)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=7, request_id=3, payload=301 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65263)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=7, request_id=4, payload=301 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=7, request_id=3, payload=301 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node0: FIND_NODE для 4aee5c84, возвращение 2 контактов
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=8, request_id=3, payload=410 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=7, request_id=4, payload=301 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node2: FIND_NODE для 4aee5c84, возвращение 2 контактов
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=8, request_id=4, payload=410 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=3, type=8
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=4, type=8
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65262)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65263)
+2026-11-05 01:08:14 [INFO] p2p.dht.lookup: Lookup итерация 2: опрашивается 3 узлов
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5503
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5501
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:5504
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65262) закрыто
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65263) закрыто
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65264)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=7, request_id=5, payload=301 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65265)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=7, request_id=6, payload=301 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 65266)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=7, request_id=7, payload=301 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=7, request_id=5, payload=301 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node3: FIND_NODE для 4aee5c84, возвращение 3 контактов
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=8, request_id=5, payload=608 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=7, request_id=6, payload=301 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node1: FIND_NODE для 4aee5c84, возвращение 2 контактов
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=8, request_id=6, payload=410 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Получен кадр: type=7, request_id=7, payload=301 байт
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node4: FIND_NODE для 4aee5c84, возвращение 3 контактов
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Отправлен кадр: type=8, request_id=7, payload=608 байт
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=5, type=8
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=6, type=8
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Принят ответ: request_id=7, type=8
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65264)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65265)
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 65266)
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node0 остановлен
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65264) закрыто
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65265) закрыто
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node1 остановлен
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node2 остановлен
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node3 остановлен
+2026-11-05 01:08:14 [INFO] p2p.node.node: Узел node4 остановлен
+2026-11-05 01:08:14 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 65266) закрыто

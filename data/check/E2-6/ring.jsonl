@@ -1,0 +1,167 @@
+{"ts": "2026-11-04T22:08:14.321+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "ring", "msg": "Создание новой идентичности в C:\\project\\ComNetKurs\\data\\state\\e2_ring_node0"}
+{"ts": "2026-11-04T22:08:14.329+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "ring", "msg": "NodeID: 9611814db8d8034457e605f115eaa6f61eed729a45aef8beb1724456f9d9d333"}
+{"ts": "2026-11-04T22:08:14.330+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node0: NodeID=9611814db8d8034457e605f115eaa6f61eed729a45aef8beb1724456f9d9d333"}
+{"ts": "2026-11-04T22:08:14.331+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "ring", "msg": "Создание новой идентичности в C:\\project\\ComNetKurs\\data\\state\\e2_ring_node1"}
+{"ts": "2026-11-04T22:08:14.334+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "ring", "msg": "NodeID: ef7c664d683672a9cd0d0a22acd7fafd4c214ebf554fcf40300a3a61ba5ec8da"}
+{"ts": "2026-11-04T22:08:14.336+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node1: NodeID=ef7c664d683672a9cd0d0a22acd7fafd4c214ebf554fcf40300a3a61ba5ec8da"}
+{"ts": "2026-11-04T22:08:14.337+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "ring", "msg": "Создание новой идентичности в C:\\project\\ComNetKurs\\data\\state\\e2_ring_node2"}
+{"ts": "2026-11-04T22:08:14.340+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "ring", "msg": "NodeID: bef01ce13bf94097da3457554aceb671047f52b97437ad5723401bfad518a28c"}
+{"ts": "2026-11-04T22:08:14.341+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node2: NodeID=bef01ce13bf94097da3457554aceb671047f52b97437ad5723401bfad518a28c"}
+{"ts": "2026-11-04T22:08:14.342+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "ring", "msg": "Создание новой идентичности в C:\\project\\ComNetKurs\\data\\state\\e2_ring_node3"}
+{"ts": "2026-11-04T22:08:14.344+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "ring", "msg": "NodeID: 4aee5c842a710496bd70ad080ef84a2d295997d67166079ef3e72f93a9be7e41"}
+{"ts": "2026-11-04T22:08:14.346+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node3: NodeID=4aee5c842a710496bd70ad080ef84a2d295997d67166079ef3e72f93a9be7e41"}
+{"ts": "2026-11-04T22:08:14.348+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "ring", "msg": "Создание новой идентичности в C:\\project\\ComNetKurs\\data\\state\\e2_ring_node4"}
+{"ts": "2026-11-04T22:08:14.350+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "ring", "msg": "NodeID: a409b5bbdc9b6dd73b941f5d54d3149f4ea861c2623d9330073c73fe7b1a46a5"}
+{"ts": "2026-11-04T22:08:14.356+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node4: NodeID=a409b5bbdc9b6dd73b941f5d54d3149f4ea861c2623d9330073c73fe7b1a46a5"}
+{"ts": "2026-11-04T22:08:14.357+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Сервер запущен на 127.0.0.1:5500"}
+{"ts": "2026-11-04T22:08:14.358+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node0 запущен на 127.0.0.1:5500"}
+{"ts": "2026-11-04T22:08:14.358+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Сервер запущен на 127.0.0.1:5501"}
+{"ts": "2026-11-04T22:08:14.359+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node1 запущен на 127.0.0.1:5501"}
+{"ts": "2026-11-04T22:08:14.360+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Сервер запущен на 127.0.0.1:5502"}
+{"ts": "2026-11-04T22:08:14.360+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node2 запущен на 127.0.0.1:5502"}
+{"ts": "2026-11-04T22:08:14.361+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Сервер запущен на 127.0.0.1:5503"}
+{"ts": "2026-11-04T22:08:14.361+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node3 запущен на 127.0.0.1:5503"}
+{"ts": "2026-11-04T22:08:14.362+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Сервер запущен на 127.0.0.1:5504"}
+{"ts": "2026-11-04T22:08:14.362+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node4 запущен на 127.0.0.1:5504"}
+{"ts": "2026-11-04T22:08:14.362+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5504"}
+{"ts": "2026-11-04T22:08:14.364+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65252)"}
+{"ts": "2026-11-04T22:08:14.365+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=5, request_id=1, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.365+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=5, request_id=1, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.366+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node4: получен PING"}
+{"ts": "2026-11-04T22:08:14.366+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=6, request_id=1, payload=16 байт"}
+{"ts": "2026-11-04T22:08:14.367+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=1, type=6"}
+{"ts": "2026-11-04T22:08:14.368+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5501"}
+{"ts": "2026-11-04T22:08:14.368+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65252)"}
+{"ts": "2026-11-04T22:08:14.369+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65252) закрыто"}
+{"ts": "2026-11-04T22:08:14.370+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65253)"}
+{"ts": "2026-11-04T22:08:14.370+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=5, request_id=2, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.371+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=5, request_id=2, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.375+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node1: получен PING"}
+{"ts": "2026-11-04T22:08:14.375+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=6, request_id=2, payload=16 байт"}
+{"ts": "2026-11-04T22:08:14.376+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=2, type=6"}
+{"ts": "2026-11-04T22:08:14.378+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5500"}
+{"ts": "2026-11-04T22:08:14.379+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65253)"}
+{"ts": "2026-11-04T22:08:14.381+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65253) закрыто"}
+{"ts": "2026-11-04T22:08:14.381+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65254)"}
+{"ts": "2026-11-04T22:08:14.381+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=5, request_id=1, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.382+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=5, request_id=1, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.382+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node0: получен PING"}
+{"ts": "2026-11-04T22:08:14.383+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=6, request_id=1, payload=16 байт"}
+{"ts": "2026-11-04T22:08:14.384+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=1, type=6"}
+{"ts": "2026-11-04T22:08:14.384+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5502"}
+{"ts": "2026-11-04T22:08:14.386+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65254)"}
+{"ts": "2026-11-04T22:08:14.389+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65254) закрыто"}
+{"ts": "2026-11-04T22:08:14.390+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65255)"}
+{"ts": "2026-11-04T22:08:14.390+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=5, request_id=2, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.391+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=5, request_id=2, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.392+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node2: получен PING"}
+{"ts": "2026-11-04T22:08:14.392+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=6, request_id=2, payload=16 байт"}
+{"ts": "2026-11-04T22:08:14.392+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=2, type=6"}
+{"ts": "2026-11-04T22:08:14.393+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5501"}
+{"ts": "2026-11-04T22:08:14.394+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65255)"}
+{"ts": "2026-11-04T22:08:14.394+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65255) закрыто"}
+{"ts": "2026-11-04T22:08:14.395+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=5, request_id=1, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.396+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65256)"}
+{"ts": "2026-11-04T22:08:14.396+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=5, request_id=1, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.396+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node1: получен PING"}
+{"ts": "2026-11-04T22:08:14.397+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=6, request_id=1, payload=16 байт"}
+{"ts": "2026-11-04T22:08:14.397+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=1, type=6"}
+{"ts": "2026-11-04T22:08:14.398+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5503"}
+{"ts": "2026-11-04T22:08:14.398+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65256)"}
+{"ts": "2026-11-04T22:08:14.400+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65256) закрыто"}
+{"ts": "2026-11-04T22:08:14.400+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=5, request_id=2, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.401+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65257)"}
+{"ts": "2026-11-04T22:08:14.401+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=5, request_id=2, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.402+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node3: получен PING"}
+{"ts": "2026-11-04T22:08:14.402+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=6, request_id=2, payload=16 байт"}
+{"ts": "2026-11-04T22:08:14.402+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=2, type=6"}
+{"ts": "2026-11-04T22:08:14.403+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5502"}
+{"ts": "2026-11-04T22:08:14.404+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65257)"}
+{"ts": "2026-11-04T22:08:14.405+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65257) закрыто"}
+{"ts": "2026-11-04T22:08:14.406+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=5, request_id=1, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.406+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65258)"}
+{"ts": "2026-11-04T22:08:14.407+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=5, request_id=1, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.408+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node2: получен PING"}
+{"ts": "2026-11-04T22:08:14.408+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=6, request_id=1, payload=16 байт"}
+{"ts": "2026-11-04T22:08:14.408+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=1, type=6"}
+{"ts": "2026-11-04T22:08:14.409+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5504"}
+{"ts": "2026-11-04T22:08:14.410+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65258)"}
+{"ts": "2026-11-04T22:08:14.410+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65258) закрыто"}
+{"ts": "2026-11-04T22:08:14.411+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=5, request_id=2, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.412+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65259)"}
+{"ts": "2026-11-04T22:08:14.412+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=5, request_id=2, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.412+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node4: получен PING"}
+{"ts": "2026-11-04T22:08:14.413+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=6, request_id=2, payload=16 байт"}
+{"ts": "2026-11-04T22:08:14.413+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=2, type=6"}
+{"ts": "2026-11-04T22:08:14.413+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5503"}
+{"ts": "2026-11-04T22:08:14.414+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65259)"}
+{"ts": "2026-11-04T22:08:14.415+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65259) закрыто"}
+{"ts": "2026-11-04T22:08:14.416+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=5, request_id=1, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.416+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65260)"}
+{"ts": "2026-11-04T22:08:14.417+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=5, request_id=1, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.417+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node3: получен PING"}
+{"ts": "2026-11-04T22:08:14.418+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=6, request_id=1, payload=16 байт"}
+{"ts": "2026-11-04T22:08:14.418+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=1, type=6"}
+{"ts": "2026-11-04T22:08:14.418+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5500"}
+{"ts": "2026-11-04T22:08:14.420+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65260)"}
+{"ts": "2026-11-04T22:08:14.420+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65260) закрыто"}
+{"ts": "2026-11-04T22:08:14.421+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65261)"}
+{"ts": "2026-11-04T22:08:14.421+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=5, request_id=2, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.421+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=5, request_id=2, payload=224 байт"}
+{"ts": "2026-11-04T22:08:14.422+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node0: получен PING"}
+{"ts": "2026-11-04T22:08:14.422+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=6, request_id=2, payload=16 байт"}
+{"ts": "2026-11-04T22:08:14.423+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=2, type=6"}
+{"ts": "2026-11-04T22:08:14.424+00:00", "level": "INFO", "logger": "p2p.dht.lookup", "node": "ring", "msg": "Lookup итерация 1: опрашивается 2 узлов"}
+{"ts": "2026-11-04T22:08:14.425+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5500"}
+{"ts": "2026-11-04T22:08:14.425+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5502"}
+{"ts": "2026-11-04T22:08:14.426+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65261)"}
+{"ts": "2026-11-04T22:08:14.428+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65261) закрыто"}
+{"ts": "2026-11-04T22:08:14.428+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65262)"}
+{"ts": "2026-11-04T22:08:14.429+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=7, request_id=3, payload=301 байт"}
+{"ts": "2026-11-04T22:08:14.429+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65263)"}
+{"ts": "2026-11-04T22:08:14.430+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=7, request_id=4, payload=301 байт"}
+{"ts": "2026-11-04T22:08:14.430+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=7, request_id=3, payload=301 байт"}
+{"ts": "2026-11-04T22:08:14.431+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node0: FIND_NODE для 4aee5c84, возвращение 2 контактов"}
+{"ts": "2026-11-04T22:08:14.432+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=8, request_id=3, payload=410 байт"}
+{"ts": "2026-11-04T22:08:14.432+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=7, request_id=4, payload=301 байт"}
+{"ts": "2026-11-04T22:08:14.432+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node2: FIND_NODE для 4aee5c84, возвращение 2 контактов"}
+{"ts": "2026-11-04T22:08:14.433+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=8, request_id=4, payload=410 байт"}
+{"ts": "2026-11-04T22:08:14.434+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=3, type=8"}
+{"ts": "2026-11-04T22:08:14.434+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=4, type=8"}
+{"ts": "2026-11-04T22:08:14.435+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65262)"}
+{"ts": "2026-11-04T22:08:14.436+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65263)"}
+{"ts": "2026-11-04T22:08:14.436+00:00", "level": "INFO", "logger": "p2p.dht.lookup", "node": "ring", "msg": "Lookup итерация 2: опрашивается 3 узлов"}
+{"ts": "2026-11-04T22:08:14.437+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5503"}
+{"ts": "2026-11-04T22:08:14.437+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5501"}
+{"ts": "2026-11-04T22:08:14.440+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Подключение к 127.0.0.1:5504"}
+{"ts": "2026-11-04T22:08:14.442+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65262) закрыто"}
+{"ts": "2026-11-04T22:08:14.445+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65263) закрыто"}
+{"ts": "2026-11-04T22:08:14.488+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65264)"}
+{"ts": "2026-11-04T22:08:14.491+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=7, request_id=5, payload=301 байт"}
+{"ts": "2026-11-04T22:08:14.492+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65265)"}
+{"ts": "2026-11-04T22:08:14.492+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=7, request_id=6, payload=301 байт"}
+{"ts": "2026-11-04T22:08:14.493+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение установлено: ('127.0.0.1', 65266)"}
+{"ts": "2026-11-04T22:08:14.493+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=7, request_id=7, payload=301 байт"}
+{"ts": "2026-11-04T22:08:14.493+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=7, request_id=5, payload=301 байт"}
+{"ts": "2026-11-04T22:08:14.494+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node3: FIND_NODE для 4aee5c84, возвращение 3 контактов"}
+{"ts": "2026-11-04T22:08:14.495+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=8, request_id=5, payload=608 байт"}
+{"ts": "2026-11-04T22:08:14.505+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=7, request_id=6, payload=301 байт"}
+{"ts": "2026-11-04T22:08:14.512+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node1: FIND_NODE для 4aee5c84, возвращение 2 контактов"}
+{"ts": "2026-11-04T22:08:14.513+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=8, request_id=6, payload=410 байт"}
+{"ts": "2026-11-04T22:08:14.513+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Получен кадр: type=7, request_id=7, payload=301 байт"}
+{"ts": "2026-11-04T22:08:14.514+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node4: FIND_NODE для 4aee5c84, возвращение 3 контактов"}
+{"ts": "2026-11-04T22:08:14.514+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Отправлен кадр: type=8, request_id=7, payload=608 байт"}
+{"ts": "2026-11-04T22:08:14.515+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=5, type=8"}
+{"ts": "2026-11-04T22:08:14.515+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=6, type=8"}
+{"ts": "2026-11-04T22:08:14.516+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Принят ответ: request_id=7, type=8"}
+{"ts": "2026-11-04T22:08:14.516+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65264)"}
+{"ts": "2026-11-04T22:08:14.517+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65265)"}
+{"ts": "2026-11-04T22:08:14.517+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 65266)"}
+{"ts": "2026-11-04T22:08:14.531+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node0 остановлен"}
+{"ts": "2026-11-04T22:08:14.532+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65264) закрыто"}
+{"ts": "2026-11-04T22:08:14.532+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65265) закрыто"}
+{"ts": "2026-11-04T22:08:14.533+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node1 остановлен"}
+{"ts": "2026-11-04T22:08:14.533+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node2 остановлен"}
+{"ts": "2026-11-04T22:08:14.533+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node3 остановлен"}
+{"ts": "2026-11-04T22:08:14.533+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "ring", "msg": "Узел node4 остановлен"}
+{"ts": "2026-11-04T22:08:14.534+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "ring", "msg": "Соединение с ('127.0.0.1', 65266) закрыто"}
