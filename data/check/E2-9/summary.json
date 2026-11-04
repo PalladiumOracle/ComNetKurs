@@ -1,0 +1,23 @@
+{
+  "total_lookups": 12,
+  "targets_found": 12,
+  "target_found_pct": 100.0,
+  "rpc": {
+    "min": 10,
+    "max": 12,
+    "mean": 11.58,
+    "median": 12.0
+  },
+  "iterations": {
+    "min": 4,
+    "max": 4,
+    "mean": 4,
+    "median": 4.0
+  },
+  "contacts_found": {
+    "min": 8,
+    "max": 8,
+    "mean": 8,
+    "median": 8.0
+  }
+}
