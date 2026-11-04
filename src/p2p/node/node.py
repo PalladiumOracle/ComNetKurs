@@ -384,3 +384,40 @@ class Node:
             self.config.node_id, owner_id.hex()[:8], ok_count, len(closest),
         )
         return ok_count
+
+    async def find_value_replicated(
+        self, owner_id: bytes, r: int = 3,
+    ) -> dict | None:
+        from p2p.dht.lookup import IterativeLookup
+        bootstrap = self.routing.all_contacts()
+        if not bootstrap:
+            logger.warning(
+                "Узел %s: нет контактов для lookup", self.config.node_id,
+            )
+            return None
+
+        lookup = IterativeLookup(self, owner_id)
+        closest = await lookup.run(bootstrap)
+        logger.info(
+            "Узел %s: lookup для %s нашёл %d узлов (RPC=%d)",
+            self.config.node_id, owner_id.hex()[:8],
+            len(closest), lookup.rpc_count,
+        )
+
+        for c in closest[:r]:
+            try:
+                result = await self.find_value(c.host, c.port, owner_id)
+                if result.get("status") == "found":
+                    logger.info(
+                        "Узел %s: запись %s найдена у %s",
+                        self.config.node_id, owner_id.hex()[:8],
+                        c.node_id_hex[:8],
+                    )
+                    return result["record"]
+            except Exception as exc:
+                logger.warning(
+                    "Узел %s: ошибка FIND_VALUE к %s: %s",
+                    self.config.node_id, c.node_id_hex[:8], exc,
+                )
+                continue
+        return None
