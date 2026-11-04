@@ -39,3 +39,32 @@ offset bytes (hex) расшифровка
 16-23 00 00 00 00 00 00 00 00 reserved = 0
 24-39 48 65 6C 6C 6F ... payload = "Hello from node2"
 
+## 6. NodeRecord (E3-1)
+Запись об узле, которая хранится в DHT. Подписывается владельцем.
+
+Поля:
+
+| Поле | Тип | Размер | Описание |
+|---|---|---|---|
+| `owner_id` | bytes | 32 | NodeID владельца |
+| `public_key` | bytes | 32 | Ed25519 публичный ключ |
+| `host` | string | 2 + len | адрес (UTF-8) |
+| `port` | uint16 | 2 | порт |
+| `sequence_number` | uint64 | 8 | номер версии (монотонно) |
+| `issued_at` | uint64 | 8 | время создания (Unix) |
+| `expires_at` | uint64 | 8 | время истечения (Unix) |
+| `signature` | bytes | 64 | Ed25519-подпись |
+
+Каноническое представление:
+owner_id (32) || public_key (32) || len(host) (2) || host (len) ||
+port (2) || sequence_number (8) || issued_at (8) || expires_at (8)
+
+Пример:
+owner_id: 6f8f788fce6b15a0... (32 байта)
+public_key: a1b2c3d4... (32 байта)
+host: "127.0.0.1" (9 байт)
+port: 5600
+sequence_number: 1
+issued_at: 1700000000
+expires_at: 1700003600
+signature: 9f8e7d6c... (64 байта)
