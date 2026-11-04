@@ -14,6 +14,10 @@ FRAME_TYPE_FIND_NODE: int = 7
 FRAME_TYPE_FIND_NODE_RESPONSE: int = 8
 FRAME_TYPE_DATA: int = 16
 FRAME_TYPE_ERROR: int = 255
+FRAME_TYPE_STORE: int = 9
+FRAME_TYPE_STORE_RESPONSE: int = 10
+FRAME_TYPE_FIND_VALUE: int = 11
+FRAME_TYPE_FIND_VALUE_RESPONSE: int = 12
 _HEADER_STRUCT = struct.Struct(">BBHQIQ")
 
 assert _HEADER_STRUCT.size == HEADER_SIZE, (
@@ -69,7 +73,6 @@ class FrameHeader:
                 f"payload_length={self.payload_length} превышает "
                 f"max_frame_payload={max_payload}"
             )
-
 
 @dataclass(frozen=True)
 class Frame:

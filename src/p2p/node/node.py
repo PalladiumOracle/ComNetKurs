@@ -11,14 +11,20 @@ from p2p.protocol.frame import (
     FRAME_TYPE_DATA,
     FRAME_TYPE_FIND_NODE,
     FRAME_TYPE_FIND_NODE_RESPONSE,
+    FRAME_TYPE_FIND_VALUE,            
+    FRAME_TYPE_FIND_VALUE_RESPONSE,   
     FRAME_TYPE_HELLO_ACK,
     FRAME_TYPE_PING,
     FRAME_TYPE_PONG,
+    FRAME_TYPE_STORE,                 
+    FRAME_TYPE_STORE_RESPONSE,        
     Frame,
     FrameHeader,
     PROTOCOL_VERSION,
 )
 from p2p.transport.connection import connect_and_send, start_server
+from p2p.dht.record import NodeRecord
+from p2p.dht.validation import ValidationError, validate_record
 
 logger = logging.getLogger(__name__)
 
@@ -28,12 +34,15 @@ class Node:
         1, 2, 3, 4, 16,
         FRAME_TYPE_PING, FRAME_TYPE_PONG,
         FRAME_TYPE_FIND_NODE, FRAME_TYPE_FIND_NODE_RESPONSE,
+        FRAME_TYPE_STORE, FRAME_TYPE_STORE_RESPONSE,
+        FRAME_TYPE_FIND_VALUE, FRAME_TYPE_FIND_VALUE_RESPONSE,
     }
 
     def __init__(self, config: NodeConfig) -> None:
         self.config = config
         self._server: Optional[asyncio.AbstractServer] = None
         self._next_request_id: int = 1
+        self.storage: dict[bytes, NodeRecord] = {}
         
         self.identity: Identity = load_or_create_identity(config.state_dir)
         self.routing = RoutingTable(local_id=self.identity.node_id, k=8)
@@ -102,6 +111,10 @@ class Node:
             return self._handle_find_node(frame, payload)
         elif frame.header.type == FRAME_TYPE_DATA:
             return self._handle_data(frame, payload)
+        elif frame.header.type == FRAME_TYPE_STORE:
+            return self._handle_store(frame, payload)
+        elif frame.header.type == FRAME_TYPE_FIND_VALUE:
+            return self._handle_find_value(frame, payload)
         
         return None
 
@@ -217,3 +230,112 @@ class Node:
                 return "replaced"
 
         return status
+
+    def _handle_store(self, frame: Frame, payload: dict) -> Frame:
+        record_dict = payload.get("record")
+        if not record_dict:
+            logger.warning("Узел %s: STORE без record", self.config.node_id)
+            return self._make_response(
+                frame, FRAME_TYPE_STORE_RESPONSE,
+                {"status": "error", "reason": "no record"},
+            )
+        try:
+            record = NodeRecord.from_dict(record_dict)
+            existing = self.storage.get(record.owner_id)
+            validate_record(record, existing=existing)
+            self.storage[record.owner_id] = record
+            logger.info(
+                "Узел %s: сохранена запись %s (seq=%d)",
+                self.config.node_id, record.owner_id.hex()[:8],
+                record.sequence_number,
+            )
+            return self._make_response(
+                frame, FRAME_TYPE_STORE_RESPONSE,
+                {"status": "ok"},
+            )
+        except ValidationError as exc:
+            logger.warning(
+                "Узел %s: запись отклонена: %s",
+                self.config.node_id, exc,
+            )
+            return self._make_response(
+                frame, FRAME_TYPE_STORE_RESPONSE,
+                {"status": "rejected", "reason": str(exc)},
+            )
+
+    def _handle_find_value(self, frame: Frame, payload: dict) -> Frame:
+        owner_hex = payload.get("owner_id")
+        if not owner_hex:
+            return self._make_response(
+                frame, FRAME_TYPE_FIND_VALUE_RESPONSE,
+                {"status": "error", "reason": "no owner_id"},
+            )
+        owner_id = bytes.fromhex(owner_hex)
+        record = self.storage.get(owner_id)
+        if record is not None:
+            if record.is_expired():
+                logger.info(
+                    "Узел %s: запись %s истекла",
+                    self.config.node_id, owner_id.hex()[:8],
+                )
+                del self.storage[owner_id]
+            else:
+                return self._make_response(
+                    frame, FRAME_TYPE_FIND_VALUE_RESPONSE,
+                    {"status": "found", "record": record.to_dict()},
+                )
+        closest = self.routing.closest(owner_id, limit=8)
+        contacts = [
+            {
+                "node_id": c.node_id_hex,
+                "public_key": c.public_key.hex(),
+                "host": c.host,
+                "port": c.port,
+            }
+            for c in closest
+        ]
+        return self._make_response(
+            frame, FRAME_TYPE_FIND_VALUE_RESPONSE,
+            {"status": "not_found", "contacts": contacts},
+        )
+
+    async def store_record(self, host: str, port: int, record: NodeRecord) -> bool:
+        rid = self.next_request_id()
+        payload = json.dumps({
+            "record": record.to_dict(),
+            "sender": self._make_sender_info(),
+        }).encode("utf-8")
+        frame = Frame(
+            header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_STORE, 0, rid, len(payload)),
+            payload=payload,
+        )
+        resp = await connect_and_send(
+            host, port, frame,
+            max_frame_payload=self.config.max_frame_payload,
+            connection_timeout=self.config.connection_timeout,
+            expected_request_id=rid,
+        )
+        if resp and resp.header.type == FRAME_TYPE_STORE_RESPONSE:
+            data = json.loads(resp.payload.decode("utf-8"))
+            return data.get("status") == "ok"
+        return False
+
+    async def find_value(self, host: str, port: int, owner_id: bytes) -> dict:
+        rid = self.next_request_id()
+        payload = json.dumps({
+            "owner_id": owner_id.hex(),
+            "sender": self._make_sender_info(),
+        }).encode("utf-8")
+        frame = Frame(
+            header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_FIND_VALUE, 0, rid, len(payload)),
+            payload=payload,
+        )
+        resp = await connect_and_send(
+            host, port, frame,
+            max_frame_payload=self.config.max_frame_payload,
+            connection_timeout=self.config.connection_timeout,
+            expected_request_id=rid,
+        )
+        if resp and resp.header.type == FRAME_TYPE_FIND_VALUE_RESPONSE:
+            return json.loads(resp.payload.decode("utf-8"))
+        return {"status": "error"}
