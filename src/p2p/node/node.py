@@ -357,7 +357,7 @@ class Node:
             if alive:
                 return "rejected"
             else:
-                idx = bucket_index(self.identity.node_id, contact.node_id)
+                idx = bucket_index(self.identity.node_id, lru.node_id)
                 bucket = self.routing._bucket(idx)
                 bucket.replace_lru(contact)
                 return "replaced"
