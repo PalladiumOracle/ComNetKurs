@@ -1,11 +1,7 @@
-"""Negative-тесты для E1-7: устойчивость к ошибкам."""
 from __future__ import annotations
-
 import asyncio
 from pathlib import Path
-
 import pytest
-
 from p2p.config import NodeConfig
 from p2p.node.node import Node
 from p2p.protocol.frame import (
@@ -41,7 +37,6 @@ async def running_node(tmp_path: Path):
 
 @pytest.mark.asyncio
 async def test_unknown_type_not_fatal(running_node) -> None:
-    """Неизвестный тип не роняет узел (Вариант C: не отвечает)."""
     node, cfg = running_node
     bad_frame = make_frame(1, b"garbage", type_=200)
     resp = await connect_and_send(
@@ -49,8 +44,8 @@ async def test_unknown_type_not_fatal(running_node) -> None:
         max_frame_payload=cfg.max_frame_payload,
         connection_timeout=1.0,
         expected_request_id=None,
-        tls_cert=node.cert_path,      # <--- ДОБАВЛЕНО
-        tls_key=node.key_path,        # <--- ДОБАВЛЕНО
+        tls_cert=node.cert_path,      
+        tls_key=node.key_path,        
     )
     assert resp is None
     assert node._server is not None
@@ -59,7 +54,6 @@ async def test_unknown_type_not_fatal(running_node) -> None:
 
 @pytest.mark.asyncio
 async def test_bad_payload_not_fatal(running_node) -> None:
-    """Payload не UTF-8 не роняет узел."""
     node, cfg = running_node
     bad_payload = b"\xff\xfe\x00\x01"
     frame = make_frame(1, bad_payload, type_=FRAME_TYPE_DATA)
@@ -68,20 +62,17 @@ async def test_bad_payload_not_fatal(running_node) -> None:
         max_frame_payload=cfg.max_frame_payload,
         connection_timeout=2.0,
         expected_request_id=1,
-        tls_cert=node.cert_path,      # <--- ДОБАВЛЕНО
-        tls_key=node.key_path,        # <--- ДОБАВЛЕНО
+        tls_cert=node.cert_path,      
+        tls_key=node.key_path,        
     )
     assert resp is not None
-    assert resp.header.type == 2  # HELLO_ACK
+    assert resp.header.type == 2  
     assert b"ACK" in resp.payload
 
 
 @pytest.mark.asyncio
 async def test_partial_frame_disconnect(running_node) -> None:
-    """Обрыв внутри кадра не роняет сервер."""
     node, cfg = running_node
-    # Подключаемся, отправляем только часть заголовка (10 байт), закрываем.
-    # Для этого используем обычный TCP (без TLS), чтобы отправить мусор.
     reader, writer = await asyncio.open_connection(cfg.host, cfg.port)
     writer.write(b"\x01\x10\x00\x00" + b"\x00" * 6)  # 10 байт
     await writer.drain()
@@ -91,27 +82,23 @@ async def test_partial_frame_disconnect(running_node) -> None:
     await asyncio.sleep(0.2)
     assert node._server.is_serving()
 
-    # После обрыва сервер должен отвечать нормально.
     good = make_frame(2, b"normal", type_=FRAME_TYPE_DATA)
     resp = await connect_and_send(
         cfg.host, cfg.port, good,
         max_frame_payload=cfg.max_frame_payload,
         connection_timeout=2.0,
         expected_request_id=2,
-        tls_cert=node.cert_path,      # <--- ДОБАВЛЕНО
-        tls_key=node.key_path,        # <--- ДОБАВЛЕНО
+        tls_cert=node.cert_path,      
+        tls_key=node.key_path,        
     )
     assert resp is not None
 
 
 @pytest.mark.asyncio
 async def test_concurrent_flood_does_not_block(running_node) -> None:
-    """Перегрузка одного соединения не блокирует другие."""
     node, cfg = running_node
 
     async def flooder():
-        # Флудер подключается по обычному TCP (шлёт мусор), 
-        # чтобы не тратить время на TLS handshake.
         reader, writer = await asyncio.open_connection(cfg.host, cfg.port)
         for i in range(100):
             writer.write(make_frame(i, b"x" * 10).encode())
@@ -129,8 +116,8 @@ async def test_concurrent_flood_does_not_block(running_node) -> None:
         max_frame_payload=cfg.max_frame_payload,
         connection_timeout=3.0,
         expected_request_id=999,
-        tls_cert=node.cert_path,      # <--- ДОБАВЛЕНО
-        tls_key=node.key_path,        # <--- ДОБАВЛЕНО
+        tls_cert=node.cert_path,      
+        tls_key=node.key_path,        
     )
     await flood_task
     assert resp is not None

@@ -1,22 +1,16 @@
-"""TCP-транспорт с опциональным TLS 1.3 (E4-2)."""
 from __future__ import annotations
-
 import asyncio
 import logging
 import ssl
 from pathlib import Path
 from typing import Awaitable, Callable
-
 from cryptography import x509
 from cryptography.x509.oid import ExtensionOID
-
 from p2p.protocol.decoder import StreamDecoder
 from p2p.protocol.frame import Frame
 
 logger = logging.getLogger(__name__)
-
 FrameHandler = Callable[[Frame, tuple[str, int]], Awaitable[Frame | None]]
-
 _READ_CHUNK_SIZE = 4096
 
 
@@ -69,7 +63,6 @@ async def start_server(
     tls_cert: Path | None = None,
     tls_key: Path | None = None,
 ) -> asyncio.AbstractServer:
-    """Запускает TCP-сервер. Если переданы tls_cert и tls_key — включает TLS 1.3."""
     ctx = None
     if tls_cert is not None and tls_key is not None:
         ctx = _server_context(tls_cert, tls_key)
@@ -148,7 +141,6 @@ async def connect_and_send(
     tls_key: Path | None = None,
     expected_node_id: str | None = None,
 ) -> Frame | None:
-    """Подключается и отправляет кадр. Если переданы tls_cert и tls_key — TLS 1.3."""
     ctx = None
     if tls_cert is not None and tls_key is not None:
         ctx = _client_context(tls_cert, tls_key)
@@ -173,7 +165,7 @@ async def connect_and_send(
             logger.info("TLS handshake: сервер NodeID=%s", server_node_id)
             if expected_node_id is not None and server_node_id != expected_node_id:
                 logger.warning(
-                    "TLS: сервер вернул NodeID=%s, ожидался %s — отклоняем",
+                    "TLS: сервер вернул NodeID=%s, ожидался %s - отклоняем",
                     server_node_id, expected_node_id,
                 )
                 writer.close()
