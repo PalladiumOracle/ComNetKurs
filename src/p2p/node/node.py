@@ -1,36 +1,38 @@
 from __future__ import annotations
 import asyncio
-import time
 import json
 import logging
-from p2p.dht.xor import bucket_index
+import time
 from typing import Optional
 from p2p.config import NodeConfig
+from p2p.dht.alias import AliasError, AliasRecord, alias_dht_key, validate_alias
+from p2p.dht.lookup import IterativeLookup
+from p2p.dht.record import NodeRecord
 from p2p.dht.routing import Contact, RoutingTable
+from p2p.dht.validation import ValidationError, validate_record
+from p2p.dht.xor import bucket_index
 from p2p.identity.identity import Identity, load_or_create_identity
 from p2p.protocol.frame import (
     FRAME_TYPE_DATA,
     FRAME_TYPE_FIND_NODE,
     FRAME_TYPE_FIND_NODE_RESPONSE,
-    FRAME_TYPE_FIND_VALUE,            
-    FRAME_TYPE_FIND_VALUE_RESPONSE,   
+    FRAME_TYPE_FIND_VALUE,
+    FRAME_TYPE_FIND_VALUE_RESPONSE,
     FRAME_TYPE_HELLO_ACK,
     FRAME_TYPE_PING,
     FRAME_TYPE_PONG,
-    FRAME_TYPE_STORE,                 
-    FRAME_TYPE_STORE_RESPONSE,        
+    FRAME_TYPE_STORE,
+    FRAME_TYPE_STORE_RESPONSE,
     Frame,
     FrameHeader,
     PROTOCOL_VERSION,
 )
 from p2p.transport.connection import connect_and_send, start_server
-from p2p.dht.record import NodeRecord
-from p2p.dht.validation import ValidationError, validate_record
-
 
 logger = logging.getLogger(__name__)
 
 class Node:
+    
 
     _KNOWN_TYPES = {
         1, 2, 3, 4, 16,
@@ -44,13 +46,12 @@ class Node:
         self.config = config
         self._server: Optional[asyncio.AbstractServer] = None
         self._next_request_id: int = 1
-        self.storage: dict[bytes, NodeRecord] = {}
-        self._maintenance_task: Optional[asyncio.Task] = None
-        self._owned_records: dict[bytes, NodeRecord] = {}
-        
         self.identity: Identity = load_or_create_identity(config.state_dir)
         self.routing = RoutingTable(local_id=self.identity.node_id, k=8)
-        
+        self.storage: dict[bytes, NodeRecord] = {}
+        self.alias_storage: dict[bytes, AliasRecord] = {}
+        self._maintenance_task: Optional[asyncio.Task] = None
+        self._owned_records: dict[bytes, NodeRecord] = {}
         logger.info("Узел %s: NodeID=%s", config.node_id, self.identity.node_id_hex)
 
     def next_request_id(self) -> int:
@@ -77,11 +78,52 @@ class Node:
         logger.info("Узел %s запущен на %s:%d", self.config.node_id, self.config.host, self.config.port)
 
     async def stop(self) -> None:
+        await self.stop_maintenance()
         if self._server is not None:
             self._server.close()
             await self._server.wait_closed()
-            await self.stop_maintenance()
             logger.info("Узел %s остановлен", self.config.node_id)
+
+    async def start_maintenance(self) -> None:
+        self._maintenance_task = asyncio.create_task(self._maintenance_loop())
+        logger.info("Узел %s: обслуживание запущено", self.config.node_id)
+
+    async def stop_maintenance(self) -> None:
+        if self._maintenance_task is not None:
+            self._maintenance_task.cancel()
+            try:
+                await self._maintenance_task
+            except asyncio.CancelledError:
+                pass
+            self._maintenance_task = None
+
+    async def _maintenance_loop(self) -> None:
+        interval = 5
+        while True:
+            try:
+                await asyncio.sleep(interval)
+                self._cleanup_expired()
+                await self._republish_owned()
+            except asyncio.CancelledError:
+                break
+            except Exception as exc:
+                logger.warning("Узел %s: ошибка обслуживания: %s", self.config.node_id, exc)
+
+    def _cleanup_expired(self) -> None:
+        now = int(time.time())
+        expired = [oid for oid, rec in self.storage.items() if rec.is_expired(now)]
+        for oid in expired:
+            del self.storage[oid]
+            logger.info("Узел %s: очистка истёкшей записи %s", self.config.node_id, oid.hex()[:8])
+
+    async def _republish_owned(self) -> None:
+        if not self._owned_records:
+            return
+        for oid, record in list(self._owned_records.items()):
+            if record.is_expired():
+                del self._owned_records[oid]
+                continue
+            await self.store_replicated(record, r=3)
 
     async def _on_frame(self, frame: Frame, peer: tuple[str, int]) -> Frame | None:
         if frame.header.type not in self._KNOWN_TYPES:
@@ -92,6 +134,7 @@ class Node:
             payload = json.loads(frame.payload.decode("utf-8")) if frame.payload else {}
         except Exception:
             payload = {}
+
         sender = payload.get("sender")
         if sender:
             try:
@@ -103,12 +146,9 @@ class Node:
                 )
                 status, _ = self.routing.add_contact(contact)
                 if status == "bad_key":
-                    logger.warning("Узел %s: ОТКЛОНЁН sender с неверным ключом (NodeID=%s)", 
-                                   self.config.node_id, sender["node_id"][:8])
-                else:
-                    logger.debug("Узел %s: добавлен sender %s (%s)", self.config.node_id, sender["node_id"][:8], status)
-            except Exception as exc:
-                logger.warning("Узел %s: ошибка добавления sender: %s", self.config.node_id, exc)
+                    logger.warning("Узел %s: отклонён sender с неверным ключом", self.config.node_id)
+            except Exception:
+                pass
 
         if frame.header.type == FRAME_TYPE_PING:
             return self._handle_ping(frame, payload)
@@ -124,7 +164,6 @@ class Node:
         return None
 
     def _handle_ping(self, frame: Frame, payload: dict) -> Frame:
-        logger.info("Узел %s: получен PING", self.config.node_id)
         return self._make_response(frame, FRAME_TYPE_PONG, {"type": "PONG"})
 
     def _handle_find_node(self, frame: Frame, payload: dict) -> Frame:
@@ -134,21 +173,80 @@ class Node:
         
         closest = self.routing.closest(target_id, limit=limit)
         contacts = [
-            {
-                "node_id": c.node_id_hex,
-                "public_key": c.public_key.hex(),
-                "host": c.host,
-                "port": c.port,
-            }
+            {"node_id": c.node_id_hex, "public_key": c.public_key.hex(), "host": c.host, "port": c.port}
             for c in closest
         ]
-        logger.info("Узел %s: FIND_NODE для %s, возвращение %d контактов", self.config.node_id, target_hex[:8], len(contacts))
         return self._make_response(frame, FRAME_TYPE_FIND_NODE_RESPONSE, {"contacts": contacts})
 
     def _handle_data(self, frame: Frame, payload: dict) -> Frame:
         text = payload.get("text", "")
-        logger.info("Узел %s получил DATA: %r", self.config.node_id, text)
         return self._make_response(frame, FRAME_TYPE_HELLO_ACK, {"text": f"ACK from {self.config.node_id}: {text}"})
+
+    def _handle_store(self, frame: Frame, payload: dict) -> Frame:
+        kind = payload.get("kind", "node")
+        record_dict = payload.get("record")
+        if not record_dict:
+            return self._make_response(frame, FRAME_TYPE_STORE_RESPONSE, {"status": "error", "reason": "no record"})
+
+        if kind == "node":
+            try:
+                record = NodeRecord.from_dict(record_dict)
+                existing = self.storage.get(record.owner_id)
+                validate_record(record, existing=existing)
+                self.storage[record.owner_id] = record
+                return self._make_response(frame, FRAME_TYPE_STORE_RESPONSE, {"status": "ok"})
+            except ValidationError as exc:
+                return self._make_response(frame, FRAME_TYPE_STORE_RESPONSE, {"status": "rejected", "reason": str(exc)})
+        
+        elif kind == "alias":
+            try:
+                record = AliasRecord.from_dict(record_dict)
+                alias_key = alias_dht_key(record.alias)
+                existing = self.alias_storage.get(alias_key)
+                validate_alias(record, existing=existing)
+                self.alias_storage[alias_key] = record
+                logger.info("Узел %s: сохранён псевдоним %s", self.config.node_id, record.alias)
+                return self._make_response(frame, FRAME_TYPE_STORE_RESPONSE, {"status": "ok"})
+            except AliasError as exc:
+                logger.warning("Узел %s: псевдоним отклонён: %s", self.config.node_id, exc)
+                return self._make_response(frame, FRAME_TYPE_STORE_RESPONSE, {"status": "rejected", "reason": str(exc)})
+
+        return self._make_response(frame, FRAME_TYPE_STORE_RESPONSE, {"status": "error", "reason": "unknown kind"})
+
+    def _handle_find_value(self, frame: Frame, payload: dict) -> Frame:
+        kind = payload.get("kind", "node")
+        
+        if kind == "alias":
+            alias_name = payload.get("alias")
+            if not alias_name:
+                return self._make_response(frame, FRAME_TYPE_FIND_VALUE_RESPONSE, {"status": "error", "reason": "no alias"})
+            try:
+                alias_key = alias_dht_key(alias_name)
+                record = self.alias_storage.get(alias_key)
+                if record:
+                    return self._make_response(frame, FRAME_TYPE_FIND_VALUE_RESPONSE, {"status": "found", "record": record.to_dict()})
+            except AliasError:
+                pass
+            return self._make_response(frame, FRAME_TYPE_FIND_VALUE_RESPONSE, {"status": "not_found"})
+
+        owner_hex = payload.get("owner_id")
+        if not owner_hex:
+            return self._make_response(frame, FRAME_TYPE_FIND_VALUE_RESPONSE, {"status": "error", "reason": "no owner_id"})
+        
+        owner_id = bytes.fromhex(owner_hex)
+        record = self.storage.get(owner_id)
+        if record is not None:
+            if record.is_expired():
+                del self.storage[owner_id]
+            else:
+                return self._make_response(frame, FRAME_TYPE_FIND_VALUE_RESPONSE, {"status": "found", "record": record.to_dict()})
+        
+        closest = self.routing.closest(owner_id, limit=8)
+        contacts = [
+            {"node_id": c.node_id_hex, "public_key": c.public_key.hex(), "host": c.host, "port": c.port}
+            for c in closest
+        ]
+        return self._make_response(frame, FRAME_TYPE_FIND_VALUE_RESPONSE, {"status": "not_found", "contacts": contacts})
 
     def _make_response(self, req_frame: Frame, resp_type: int, payload_dict: dict) -> Frame:
         payload_bytes = json.dumps(payload_dict).encode("utf-8")
@@ -165,30 +263,14 @@ class Node:
         rid = self.next_request_id()
         payload = json.dumps({"type": "PING", "sender": self._make_sender_info()}).encode("utf-8")
         frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_PING, 0, rid, len(payload)), payload=payload)
-        
-        resp = await connect_and_send(
-            host, port, frame,
-            max_frame_payload=self.config.max_frame_payload,
-            connection_timeout=self.config.connection_timeout,
-            expected_request_id=rid,
-        )
+        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
         return resp is not None and resp.header.type == FRAME_TYPE_PONG
 
     async def find_node(self, host: str, port: int, target_id: bytes, limit: int = 8) -> list[dict]:
         rid = self.next_request_id()
-        payload = json.dumps({
-            "target_id": target_id.hex(),
-            "limit": limit,
-            "sender": self._make_sender_info(),
-        }).encode("utf-8")
+        payload = json.dumps({"target_id": target_id.hex(), "limit": limit, "sender": self._make_sender_info()}).encode("utf-8")
         frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_FIND_NODE, 0, rid, len(payload)), payload=payload)
-        
-        resp = await connect_and_send(
-            host, port, frame,
-            max_frame_payload=self.config.max_frame_payload,
-            connection_timeout=self.config.connection_timeout,
-            expected_request_id=rid,
-        )
+        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
         if resp and resp.header.type == FRAME_TYPE_FIND_NODE_RESPONSE:
             return json.loads(resp.payload.decode("utf-8")).get("contacts", [])
         return []
@@ -197,289 +279,86 @@ class Node:
         rid = self.next_request_id()
         payload = json.dumps({"text": text, "sender": self._make_sender_info()}).encode("utf-8")
         frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_DATA, 0, rid, len(payload)), payload=payload)
-        
-        resp = await connect_and_send(
-            host, port, frame,
-            max_frame_payload=self.config.max_frame_payload,
-            connection_timeout=self.config.connection_timeout,
-            expected_request_id=rid,
-        )
+        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
         if resp:
             return json.loads(resp.payload.decode("utf-8")).get("text")
         return None
 
-    async def add_contact(self, contact: Contact) -> str:
-        status, lru = self.routing.add_contact(contact)
-
-        if status == "full":
-            assert lru is not None
-            logger.info(
-                "Узел %s: bucket полон, PING LRU %s:%d",
-                self.config.node_id, lru.host, lru.port,
-            )
-            alive = await self.ping(lru.host, lru.port)
-            if alive:
-                logger.info(
-                    "Узел %s: LRU жив, новый контакт %s отклонён",
-                    self.config.node_id, contact.node_id_hex[:8],
-                )
-                return "rejected"
-            else:
-                logger.warning(
-                    "Узел %s: LRU мёртв, заменяем на %s",
-                    self.config.node_id, contact.node_id_hex[:8],
-                )
-                idx = bucket_index(self.identity.node_id, contact.node_id)
-                bucket = self.routing._bucket(idx)
-                bucket.replace_lru(contact)
-                return "replaced"
-
-        return status
-
-    def _handle_store(self, frame: Frame, payload: dict) -> Frame:
-        record_dict = payload.get("record")
-        if not record_dict:
-            logger.warning("Узел %s: STORE без record", self.config.node_id)
-            return self._make_response(
-                frame, FRAME_TYPE_STORE_RESPONSE,
-                {"status": "error", "reason": "no record"},
-            )
-        try:
-            record = NodeRecord.from_dict(record_dict)
-            existing = self.storage.get(record.owner_id)
-            validate_record(record, existing=existing)
-            self.storage[record.owner_id] = record
-            logger.info(
-                "Узел %s: сохранена запись %s (seq=%d)",
-                self.config.node_id, record.owner_id.hex()[:8],
-                record.sequence_number,
-            )
-            return self._make_response(
-                frame, FRAME_TYPE_STORE_RESPONSE,
-                {"status": "ok"},
-            )
-        except ValidationError as exc:
-            logger.warning(
-                "Узел %s: запись отклонена: %s",
-                self.config.node_id, exc,
-            )
-            return self._make_response(
-                frame, FRAME_TYPE_STORE_RESPONSE,
-                {"status": "rejected", "reason": str(exc)},
-            )
-
-    def _handle_find_value(self, frame: Frame, payload: dict) -> Frame:
-        owner_hex = payload.get("owner_id")
-        if not owner_hex:
-            return self._make_response(
-                frame, FRAME_TYPE_FIND_VALUE_RESPONSE,
-                {"status": "error", "reason": "no owner_id"},
-            )
-        owner_id = bytes.fromhex(owner_hex)
-        record = self.storage.get(owner_id)
-        if record is not None:
-            if record.is_expired():
-                logger.info(
-                    "Узел %s: запись %s истекла",
-                    self.config.node_id, owner_id.hex()[:8],
-                )
-                del self.storage[owner_id]
-            else:
-                return self._make_response(
-                    frame, FRAME_TYPE_FIND_VALUE_RESPONSE,
-                    {"status": "found", "record": record.to_dict()},
-                )
-        closest = self.routing.closest(owner_id, limit=8)
-        contacts = [
-            {
-                "node_id": c.node_id_hex,
-                "public_key": c.public_key.hex(),
-                "host": c.host,
-                "port": c.port,
-            }
-            for c in closest
-        ]
-        return self._make_response(
-            frame, FRAME_TYPE_FIND_VALUE_RESPONSE,
-            {"status": "not_found", "contacts": contacts},
-        )
-
     async def store_record(self, host: str, port: int, record: NodeRecord) -> bool:
         rid = self.next_request_id()
-        payload = json.dumps({
-            "record": record.to_dict(),
-            "sender": self._make_sender_info(),
-        }).encode("utf-8")
-        frame = Frame(
-            header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_STORE, 0, rid, len(payload)),
-            payload=payload,
-        )
-        resp = await connect_and_send(
-            host, port, frame,
-            max_frame_payload=self.config.max_frame_payload,
-            connection_timeout=self.config.connection_timeout,
-            expected_request_id=rid,
-        )
+        payload = json.dumps({"kind": "node", "record": record.to_dict(), "sender": self._make_sender_info()}).encode("utf-8")
+        frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_STORE, 0, rid, len(payload)), payload=payload)
+        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
         if resp and resp.header.type == FRAME_TYPE_STORE_RESPONSE:
-            data = json.loads(resp.payload.decode("utf-8"))
-            return data.get("status") == "ok"
+            return json.loads(resp.payload.decode("utf-8")).get("status") == "ok"
         return False
 
     async def find_value(self, host: str, port: int, owner_id: bytes) -> dict:
         rid = self.next_request_id()
-        payload = json.dumps({
-            "owner_id": owner_id.hex(),
-            "sender": self._make_sender_info(),
-        }).encode("utf-8")
-        frame = Frame(
-            header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_FIND_VALUE, 0, rid, len(payload)),
-            payload=payload,
-        )
-        resp = await connect_and_send(
-            host, port, frame,
-            max_frame_payload=self.config.max_frame_payload,
-            connection_timeout=self.config.connection_timeout,
-            expected_request_id=rid,
-        )
+        payload = json.dumps({"kind": "node", "owner_id": owner_id.hex(), "sender": self._make_sender_info()}).encode("utf-8")
+        frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_FIND_VALUE, 0, rid, len(payload)), payload=payload)
+        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
         if resp and resp.header.type == FRAME_TYPE_FIND_VALUE_RESPONSE:
             return json.loads(resp.payload.decode("utf-8"))
         return {"status": "error"}
 
-    async def store_replicated(
-        self, record: NodeRecord, r: int = 3,
-    ) -> int:
+    async def store_alias(self, host: str, port: int, alias: AliasRecord) -> bool:
+        rid = self.next_request_id()
+        payload = json.dumps({"kind": "alias", "record": alias.to_dict(), "sender": self._make_sender_info()}).encode("utf-8")
+        frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_STORE, 0, rid, len(payload)), payload=payload)
+        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
+        if resp and resp.header.type == FRAME_TYPE_STORE_RESPONSE:
+            return json.loads(resp.payload.decode("utf-8")).get("status") == "ok"
+        return False
+
+    async def find_alias(self, host: str, port: int, alias_name: str) -> dict | None:
+        rid = self.next_request_id()
+        payload = json.dumps({"kind": "alias", "alias": alias_name, "sender": self._make_sender_info()}).encode("utf-8")
+        frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_FIND_VALUE, 0, rid, len(payload)), payload=payload)
+        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
+        if resp and resp.header.type == FRAME_TYPE_FIND_VALUE_RESPONSE:
+            data = json.loads(resp.payload.decode("utf-8"))
+            if data.get("status") == "found":
+                return data["record"]
+        return None
+
+    async def store_replicated(self, record: NodeRecord, r: int = 3) -> int:
         owner_id = record.owner_id
         closest = self.routing.closest(owner_id, limit=r)
         if not closest:
-            logger.warning("Узел %s: нет контактов для репликации", self.config.node_id)
             return 0
-
-        logger.info(
-            "Узел %s: репликация записи %s на %d узлов",
-            self.config.node_id, owner_id.hex()[:8], len(closest),
-        )
-        for c in closest:
-            logger.info(
-                "  Хранитель: %s @ %s:%d",
-                c.node_id_hex[:8], c.host, c.port,
-            )
-
         results = await asyncio.gather(
             *[self.store_record(c.host, c.port, record) for c in closest],
             return_exceptions=True,
         )
-        
-        ok_count = 0
-        for i, res in enumerate(results):
-            if isinstance(res, Exception):
-                logger.warning(
-                    "Хранитель %s: ошибка %s",
-                    closest[i].node_id_hex[:8], res,
-                )
-            elif res is True:
-                ok_count += 1
-            else:
-                logger.warning(
-                    "Хранитель %s: отказ",
-                    closest[i].node_id_hex[:8],
-                )
-        logger.info(
-            "Узел %s: репликация %s - %d/%d подтверждений",
-            self.config.node_id, owner_id.hex()[:8], ok_count, len(closest),
-        )
+        ok_count = sum(1 for res in results if res is True)
         return ok_count
 
-    async def find_value_replicated(
-        self, owner_id: bytes, r: int = 3,
-    ) -> dict | None:
-        from p2p.dht.lookup import IterativeLookup
+    async def find_value_replicated(self, owner_id: bytes, r: int = 3) -> dict | None:
         bootstrap = self.routing.all_contacts()
         if not bootstrap:
-            logger.warning(
-                "Узел %s: нет контактов для lookup", self.config.node_id,
-            )
             return None
-
         lookup = IterativeLookup(self, owner_id)
         closest = await lookup.run(bootstrap)
-        logger.info(
-            "Узел %s: lookup для %s нашёл %d узлов (RPC=%d)",
-            self.config.node_id, owner_id.hex()[:8],
-            len(closest), lookup.rpc_count,
-        )
-
         for c in closest[:r]:
             try:
                 result = await self.find_value(c.host, c.port, owner_id)
                 if result.get("status") == "found":
-                    logger.info(
-                        "Узел %s: запись %s найдена у %s",
-                        self.config.node_id, owner_id.hex()[:8],
-                        c.node_id_hex[:8],
-                    )
                     return result["record"]
-            except Exception as exc:
-                logger.warning(
-                    "Узел %s: ошибка FIND_VALUE к %s: %s",
-                    self.config.node_id, c.node_id_hex[:8], exc,
-                )
+            except Exception:
                 continue
         return None
 
-    async def start_maintenance(self) -> None:
-        self._maintenance_task = asyncio.create_task(self._maintenance_loop())
-        logger.info("Узел %s: обслуживание запущено", self.config.node_id)
-
-    async def stop_maintenance(self) -> None:
-        if self._maintenance_task is not None:
-            self._maintenance_task.cancel()
-            try:
-                await self._maintenance_task
-            except asyncio.CancelledError:
-                pass
-            self._maintenance_task = None
-
-    async def _maintenance_loop(self) -> None:
-        interval = 5  
-        while True:
-            try:
-                await asyncio.sleep(interval)
-                self._cleanup_expired()
-                await self._republish_owned()
-            except asyncio.CancelledError:
-                break
-            except Exception as exc:
-                logger.warning(
-                    "Узел %s: ошибка обслуживания: %s",
-                    self.config.node_id, exc,
-                )
-
-    def _cleanup_expired(self) -> None:
-        now = int(time.time())
-        expired = [
-            owner_id for owner_id, rec in self.storage.items()
-            if rec.is_expired(now)
-        ]
-        for owner_id in expired:
-            del self.storage[owner_id]
-            logger.info(
-                "Узел %s: очистка истёкшей записи %s",
-                self.config.node_id, owner_id.hex()[:8],
-            )
-
-    async def _republish_owned(self) -> None:
-        if not self._owned_records:
-            return
-        for owner_id, record in list(self._owned_records.items()):
-            if record.is_expired():
-                del self._owned_records[owner_id]
-                logger.info(
-                    "Узел %s: запись %s истекла, переопубликование остановлено",
-                    self.config.node_id, owner_id.hex()[:8],
-                )
-                continue
-            ok = await self.store_replicated(record, r=3)
-            logger.info(
-                "Узел %s: переопубликована запись %s (%d/%d)",
-                self.config.node_id, owner_id.hex()[:8], ok, 3,
-            )
+    async def add_contact(self, contact: Contact) -> str:
+        status, lru = self.routing.add_contact(contact)
+        if status == "full":
+            assert lru is not None
+            alive = await self.ping(lru.host, lru.port)
+            if alive:
+                return "rejected"
+            else:
+                idx = bucket_index(self.identity.node_id, contact.node_id)
+                bucket = self.routing._bucket(idx)
+                bucket.replace_lru(contact)
+                return "replaced"
+        return status
