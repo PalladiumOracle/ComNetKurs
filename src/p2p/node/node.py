@@ -1,5 +1,6 @@
 from __future__ import annotations
 import asyncio
+import time
 import json
 import logging
 from p2p.dht.xor import bucket_index
@@ -44,6 +45,8 @@ class Node:
         self._server: Optional[asyncio.AbstractServer] = None
         self._next_request_id: int = 1
         self.storage: dict[bytes, NodeRecord] = {}
+        self._maintenance_task: Optional[asyncio.Task] = None
+        self._owned_records: dict[bytes, NodeRecord] = {}
         
         self.identity: Identity = load_or_create_identity(config.state_dir)
         self.routing = RoutingTable(local_id=self.identity.node_id, k=8)
@@ -77,6 +80,7 @@ class Node:
         if self._server is not None:
             self._server.close()
             await self._server.wait_closed()
+            await self.stop_maintenance()
             logger.info("Узел %s остановлен", self.config.node_id)
 
     async def _on_frame(self, frame: Frame, peer: tuple[str, int]) -> Frame | None:
@@ -421,3 +425,61 @@ class Node:
                 )
                 continue
         return None
+
+    async def start_maintenance(self) -> None:
+        self._maintenance_task = asyncio.create_task(self._maintenance_loop())
+        logger.info("Узел %s: обслуживание запущено", self.config.node_id)
+
+    async def stop_maintenance(self) -> None:
+        if self._maintenance_task is not None:
+            self._maintenance_task.cancel()
+            try:
+                await self._maintenance_task
+            except asyncio.CancelledError:
+                pass
+            self._maintenance_task = None
+
+    async def _maintenance_loop(self) -> None:
+        interval = 5  
+        while True:
+            try:
+                await asyncio.sleep(interval)
+                self._cleanup_expired()
+                await self._republish_owned()
+            except asyncio.CancelledError:
+                break
+            except Exception as exc:
+                logger.warning(
+                    "Узел %s: ошибка обслуживания: %s",
+                    self.config.node_id, exc,
+                )
+
+    def _cleanup_expired(self) -> None:
+        now = int(time.time())
+        expired = [
+            owner_id for owner_id, rec in self.storage.items()
+            if rec.is_expired(now)
+        ]
+        for owner_id in expired:
+            del self.storage[owner_id]
+            logger.info(
+                "Узел %s: очистка истёкшей записи %s",
+                self.config.node_id, owner_id.hex()[:8],
+            )
+
+    async def _republish_owned(self) -> None:
+        if not self._owned_records:
+            return
+        for owner_id, record in list(self._owned_records.items()):
+            if record.is_expired():
+                del self._owned_records[owner_id]
+                logger.info(
+                    "Узел %s: запись %s истекла, переопубликование остановлено",
+                    self.config.node_id, owner_id.hex()[:8],
+                )
+                continue
+            ok = await self.store_replicated(record, r=3)
+            logger.info(
+                "Узел %s: переопубликована запись %s (%d/%d)",
+                self.config.node_id, owner_id.hex()[:8], ok, 3,
+            )
