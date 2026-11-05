@@ -3,6 +3,7 @@ import asyncio
 import json
 import logging
 import time
+from pathlib import Path
 from typing import Optional
 from p2p.config import NodeConfig
 from p2p.dht.alias import AliasError, AliasRecord, alias_dht_key, validate_alias
@@ -47,6 +48,10 @@ class Node:
         self._server: Optional[asyncio.AbstractServer] = None
         self._next_request_id: int = 1
         self.identity: Identity = load_or_create_identity(config.state_dir)
+        from p2p.identity.identity import create_certificate
+        self.cert_path, self.key_path = create_certificate(
+            self.identity, Path(config.state_dir) / "tls",
+        )
         self.routing = RoutingTable(local_id=self.identity.node_id, k=8)
         self.storage: dict[bytes, NodeRecord] = {}
         self.alias_storage: dict[bytes, AliasRecord] = {}
@@ -74,6 +79,8 @@ class Node:
             on_frame=self._on_frame,
             max_frame_payload=self.config.max_frame_payload,
             connection_timeout=self.config.connection_timeout,
+            tls_cert=self.cert_path,
+            tls_key=self.key_path,
         )
         logger.info("Узел %s запущен на %s:%d", self.config.node_id, self.config.host, self.config.port)
 
@@ -263,14 +270,29 @@ class Node:
         rid = self.next_request_id()
         payload = json.dumps({"type": "PING", "sender": self._make_sender_info()}).encode("utf-8")
         frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_PING, 0, rid, len(payload)), payload=payload)
-        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
-        return resp is not None and resp.header.type == FRAME_TYPE_PONG
-
+        resp = await connect_and_send(
+            host, port, frame,
+            max_frame_payload=self.config.max_frame_payload,
+            connection_timeout=self.config.connection_timeout,
+            expected_request_id=rid,
+            tls_cert=self.cert_path,
+            tls_key=self.key_path,
+            expected_node_id=None,
+        )
+        if resp is None:
+            logger.warning("Узел %s: PING не получил ответ (resp=None)", self.config.node_id)
+            return False
+        if resp.header.type != FRAME_TYPE_PONG:
+            logger.warning("Узел %s: PING получил не PONG (type=%d)", self.config.node_id, resp.header.type)
+            return False
+        logger.info("Узел %s: PING успешен", self.config.node_id)
+        return True
+        
     async def find_node(self, host: str, port: int, target_id: bytes, limit: int = 8) -> list[dict]:
         rid = self.next_request_id()
         payload = json.dumps({"target_id": target_id.hex(), "limit": limit, "sender": self._make_sender_info()}).encode("utf-8")
         frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_FIND_NODE, 0, rid, len(payload)), payload=payload)
-        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
+        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid, tls_cert=self.cert_path, tls_key=self.key_path, expected_node_id=None)
         if resp and resp.header.type == FRAME_TYPE_FIND_NODE_RESPONSE:
             return json.loads(resp.payload.decode("utf-8")).get("contacts", [])
         return []
@@ -279,7 +301,7 @@ class Node:
         rid = self.next_request_id()
         payload = json.dumps({"text": text, "sender": self._make_sender_info()}).encode("utf-8")
         frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_DATA, 0, rid, len(payload)), payload=payload)
-        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
+        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid, tls_cert=self.cert_path, tls_key=self.key_path, expected_node_id=None)
         if resp:
             return json.loads(resp.payload.decode("utf-8")).get("text")
         return None
@@ -288,7 +310,7 @@ class Node:
         rid = self.next_request_id()
         payload = json.dumps({"kind": "node", "record": record.to_dict(), "sender": self._make_sender_info()}).encode("utf-8")
         frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_STORE, 0, rid, len(payload)), payload=payload)
-        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
+        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid, tls_cert=self.cert_path, tls_key=self.key_path, expected_node_id=None)
         if resp and resp.header.type == FRAME_TYPE_STORE_RESPONSE:
             return json.loads(resp.payload.decode("utf-8")).get("status") == "ok"
         return False
@@ -297,7 +319,7 @@ class Node:
         rid = self.next_request_id()
         payload = json.dumps({"kind": "node", "owner_id": owner_id.hex(), "sender": self._make_sender_info()}).encode("utf-8")
         frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_FIND_VALUE, 0, rid, len(payload)), payload=payload)
-        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
+        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid, tls_cert=self.cert_path, tls_key=self.key_path, expected_node_id=None)
         if resp and resp.header.type == FRAME_TYPE_FIND_VALUE_RESPONSE:
             return json.loads(resp.payload.decode("utf-8"))
         return {"status": "error"}
@@ -306,7 +328,7 @@ class Node:
         rid = self.next_request_id()
         payload = json.dumps({"kind": "alias", "record": alias.to_dict(), "sender": self._make_sender_info()}).encode("utf-8")
         frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_STORE, 0, rid, len(payload)), payload=payload)
-        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
+        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid, tls_cert=self.cert_path, tls_key=self.key_path, expected_node_id=None)
         if resp and resp.header.type == FRAME_TYPE_STORE_RESPONSE:
             return json.loads(resp.payload.decode("utf-8")).get("status") == "ok"
         return False
@@ -315,7 +337,7 @@ class Node:
         rid = self.next_request_id()
         payload = json.dumps({"kind": "alias", "alias": alias_name, "sender": self._make_sender_info()}).encode("utf-8")
         frame = Frame(header=FrameHeader(PROTOCOL_VERSION, FRAME_TYPE_FIND_VALUE, 0, rid, len(payload)), payload=payload)
-        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid)
+        resp = await connect_and_send(host, port, frame, max_frame_payload=self.config.max_frame_payload, connection_timeout=self.config.connection_timeout, expected_request_id=rid, tls_cert=self.cert_path, tls_key=self.key_path, expected_node_id=None)
         if resp and resp.header.type == FRAME_TYPE_FIND_VALUE_RESPONSE:
             data = json.loads(resp.payload.decode("utf-8"))
             if data.get("status") == "found":

@@ -1,10 +1,15 @@
 from __future__ import annotations
 import hashlib
 import logging
+import ssl
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from dataclasses import dataclass
 from pathlib import Path
-from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives import serialization, hashes
 from cryptography.hazmat.primitives.asymmetric import ed25519
+from cryptography import x509
+from cryptography.x509.oid import NameOID
 
 logger = logging.getLogger(__name__)
 
@@ -71,3 +76,42 @@ def load_or_create_identity(state_dir: str | Path) -> Identity:
         node_id=node_id,
         node_id_hex=node_id_hex,
     )
+
+
+def create_certificate(identity: Identity, cert_dir: str | Path) -> tuple[Path, Path]:
+    cert_dir = Path(cert_dir)
+    cert_dir.mkdir(parents=True, exist_ok=True)
+    cert_path = cert_dir / "cert.pem"
+    key_path = cert_dir / "key.pem"
+
+    if cert_path.exists() and key_path.exists():
+        return cert_path, key_path
+
+    pub_key = ed25519.Ed25519PublicKey.from_public_bytes(identity.public_key_bytes)
+    subject = issuer = x509.Name([
+        x509.NameAttribute(NameOID.COMMON_NAME, identity.node_id_hex[:16]),
+    ])
+
+    san = x509.SubjectAlternativeName([
+        x509.DNSName(f"node-{identity.node_id_hex}"),
+    ])
+
+    cert = (
+        x509.CertificateBuilder()
+        .subject_name(subject)
+        .issuer_name(issuer)
+        .public_key(pub_key)
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(datetime.now(timezone.utc) - timedelta(minutes=1))
+        .not_valid_after(datetime.now(timezone.utc) + timedelta(days=365))
+        .add_extension(san, critical=False)
+        .sign(identity.private_key, None)
+    )
+
+    cert_path.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+    key_path.write_bytes(identity.private_key.private_bytes(
+        encoding=serialization.Encoding.PEM,
+        format=serialization.PrivateFormat.PKCS8,
+        encryption_algorithm=serialization.NoEncryption(),
+    ))
+    return cert_path, key_path
