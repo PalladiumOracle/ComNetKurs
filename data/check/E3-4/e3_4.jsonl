@@ -1,0 +1,48 @@
+{"ts": "2026-11-05T01:19:40.699+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "e3_4", "msg": "Создание новой идентичности в C:\\project\\ComNetKurs\\data\\state\\e3_4_node0"}
+{"ts": "2026-11-05T01:19:40.706+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "e3_4", "msg": "NodeID: 8c859c88d8718c379aba6ae052b2b05890ac555e784f7e0231de05d0ca41d588"}
+{"ts": "2026-11-05T01:19:40.707+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_4", "msg": "Узел node0: NodeID=8c859c88d8718c379aba6ae052b2b05890ac555e784f7e0231de05d0ca41d588"}
+{"ts": "2026-11-05T01:19:40.708+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "e3_4", "msg": "Создание новой идентичности в C:\\project\\ComNetKurs\\data\\state\\e3_4_node1"}
+{"ts": "2026-11-05T01:19:40.710+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "e3_4", "msg": "NodeID: b2bcc2298f67405243df0e5097515da9c015509da7e374d8ad4bea2c38eefde4"}
+{"ts": "2026-11-05T01:19:40.711+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_4", "msg": "Узел node1: NodeID=b2bcc2298f67405243df0e5097515da9c015509da7e374d8ad4bea2c38eefde4"}
+{"ts": "2026-11-05T01:19:40.713+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "e3_4", "msg": "Создание новой идентичности в C:\\project\\ComNetKurs\\data\\state\\e3_4_node2"}
+{"ts": "2026-11-05T01:19:40.715+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "e3_4", "msg": "NodeID: 10b72d9d497d74201ba6982695c4328bb543f12c5117f0df6681c12c9a710f02"}
+{"ts": "2026-11-05T01:19:40.717+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_4", "msg": "Узел node2: NodeID=10b72d9d497d74201ba6982695c4328bb543f12c5117f0df6681c12c9a710f02"}
+{"ts": "2026-11-05T01:19:40.717+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "e3_4", "msg": "Создание новой идентичности в C:\\project\\ComNetKurs\\data\\state\\e3_4_node3"}
+{"ts": "2026-11-05T01:19:40.719+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "e3_4", "msg": "NodeID: e78f865ed702b8a928b854c19f080224e2ee67fbd89404d776ff69f4a0049a3b"}
+{"ts": "2026-11-05T01:19:40.720+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_4", "msg": "Узел node3: NodeID=e78f865ed702b8a928b854c19f080224e2ee67fbd89404d776ff69f4a0049a3b"}
+{"ts": "2026-11-05T01:19:40.721+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Сервер запущен на 127.0.0.1:6300"}
+{"ts": "2026-11-05T01:19:40.722+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_4", "msg": "Узел node0 запущен на 127.0.0.1:6300"}
+{"ts": "2026-11-05T01:19:40.722+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Сервер запущен на 127.0.0.1:6301"}
+{"ts": "2026-11-05T01:19:40.723+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_4", "msg": "Узел node1 запущен на 127.0.0.1:6301"}
+{"ts": "2026-11-05T01:19:40.723+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Сервер запущен на 127.0.0.1:6302"}
+{"ts": "2026-11-05T01:19:40.723+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_4", "msg": "Узел node2 запущен на 127.0.0.1:6302"}
+{"ts": "2026-11-05T01:19:40.724+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Сервер запущен на 127.0.0.1:6303"}
+{"ts": "2026-11-05T01:19:40.724+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_4", "msg": "Узел node3 запущен на 127.0.0.1:6303"}
+{"ts": "2026-11-05T01:19:40.725+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Подключение к 127.0.0.1:6301"}
+{"ts": "2026-11-05T01:19:40.726+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Подключение к 127.0.0.1:6303"}
+{"ts": "2026-11-05T01:19:40.727+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Подключение к 127.0.0.1:6302"}
+{"ts": "2026-11-05T01:19:40.729+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Отправлен кадр: type=9, request_id=1, payload=651 байт"}
+{"ts": "2026-11-05T01:19:40.730+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Соединение установлено: ('127.0.0.1', 61500)"}
+{"ts": "2026-11-05T01:19:40.730+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Отправлен кадр: type=9, request_id=2, payload=651 байт"}
+{"ts": "2026-11-05T01:19:40.730+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Соединение установлено: ('127.0.0.1', 61501)"}
+{"ts": "2026-11-05T01:19:40.731+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Соединение установлено: ('127.0.0.1', 61502)"}
+{"ts": "2026-11-05T01:19:40.731+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Отправлен кадр: type=9, request_id=3, payload=651 байт"}
+{"ts": "2026-11-05T01:19:40.731+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Получен кадр: type=9, request_id=1, payload=651 байт"}
+{"ts": "2026-11-05T01:19:40.732+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Отправлен кадр: type=10, request_id=1, payload=16 байт"}
+{"ts": "2026-11-05T01:19:40.732+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Получен кадр: type=9, request_id=2, payload=651 байт"}
+{"ts": "2026-11-05T01:19:40.733+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Отправлен кадр: type=10, request_id=2, payload=16 байт"}
+{"ts": "2026-11-05T01:19:40.733+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Получен кадр: type=9, request_id=3, payload=651 байт"}
+{"ts": "2026-11-05T01:19:40.734+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Отправлен кадр: type=10, request_id=3, payload=16 байт"}
+{"ts": "2026-11-05T01:19:40.735+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Принят ответ: request_id=1, type=10"}
+{"ts": "2026-11-05T01:19:40.735+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Принят ответ: request_id=2, type=10"}
+{"ts": "2026-11-05T01:19:40.735+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Принят ответ: request_id=3, type=10"}
+{"ts": "2026-11-05T01:19:40.736+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 61500)"}
+{"ts": "2026-11-05T01:19:40.736+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 61501)"}
+{"ts": "2026-11-05T01:19:40.736+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Соединение закрыто (EOF): ('127.0.0.1', 61502)"}
+{"ts": "2026-11-05T01:19:40.741+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_4", "msg": "Узел node0 остановлен"}
+{"ts": "2026-11-05T01:19:40.742+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Соединение с ('127.0.0.1', 61500) закрыто"}
+{"ts": "2026-11-05T01:19:40.743+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_4", "msg": "Узел node1 остановлен"}
+{"ts": "2026-11-05T01:19:40.743+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_4", "msg": "Узел node2 остановлен"}
+{"ts": "2026-11-05T01:19:40.744+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_4", "msg": "Узел node3 остановлен"}
+{"ts": "2026-11-05T01:19:40.744+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Соединение с ('127.0.0.1', 61501) закрыто"}
+{"ts": "2026-11-05T01:19:40.744+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_4", "msg": "Соединение с ('127.0.0.1', 61502) закрыто"}

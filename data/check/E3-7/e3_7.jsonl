@@ -1,0 +1,8 @@
+{"ts": "2026-11-05T01:20:55.791+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "e3_7", "msg": "Создание новой идентичности в C:\\project\\ComNetKurs\\data\\state\\e3_7_node0"}
+{"ts": "2026-11-05T01:20:55.797+00:00", "level": "INFO", "logger": "p2p.identity.identity", "node": "e3_7", "msg": "NodeID: 7fd015dfbb70ff688ecb7a0b8873d0f4f30415467283c37d97282cde0fd0f415"}
+{"ts": "2026-11-05T01:20:55.798+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_7", "msg": "Узел node0: NodeID=7fd015dfbb70ff688ecb7a0b8873d0f4f30415467283c37d97282cde0fd0f415"}
+{"ts": "2026-11-05T01:20:55.799+00:00", "level": "INFO", "logger": "p2p.transport.connection", "node": "e3_7", "msg": "Сервер запущен на 127.0.0.1:6400"}
+{"ts": "2026-11-05T01:20:55.801+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_7", "msg": "Узел node0 запущен на 127.0.0.1:6400"}
+{"ts": "2026-11-05T01:20:55.802+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_7", "msg": "Узел node0: обслуживание запущено"}
+{"ts": "2026-11-05T01:21:00.815+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_7", "msg": "Узел node0: очистка истёкшей записи 7fd015df"}
+{"ts": "2026-11-05T01:21:03.811+00:00", "level": "INFO", "logger": "p2p.node.node", "node": "e3_7", "msg": "Узел node0 остановлен"}

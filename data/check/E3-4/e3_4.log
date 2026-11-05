@@ -1,0 +1,48 @@
+2026-11-05 04:19:40 [INFO] p2p.identity.identity: Создание новой идентичности в C:\project\ComNetKurs\data\state\e3_4_node0
+2026-11-05 04:19:40 [INFO] p2p.identity.identity: NodeID: 8c859c88d8718c379aba6ae052b2b05890ac555e784f7e0231de05d0ca41d588
+2026-11-05 04:19:40 [INFO] p2p.node.node: Узел node0: NodeID=8c859c88d8718c379aba6ae052b2b05890ac555e784f7e0231de05d0ca41d588
+2026-11-05 04:19:40 [INFO] p2p.identity.identity: Создание новой идентичности в C:\project\ComNetKurs\data\state\e3_4_node1
+2026-11-05 04:19:40 [INFO] p2p.identity.identity: NodeID: b2bcc2298f67405243df0e5097515da9c015509da7e374d8ad4bea2c38eefde4
+2026-11-05 04:19:40 [INFO] p2p.node.node: Узел node1: NodeID=b2bcc2298f67405243df0e5097515da9c015509da7e374d8ad4bea2c38eefde4
+2026-11-05 04:19:40 [INFO] p2p.identity.identity: Создание новой идентичности в C:\project\ComNetKurs\data\state\e3_4_node2
+2026-11-05 04:19:40 [INFO] p2p.identity.identity: NodeID: 10b72d9d497d74201ba6982695c4328bb543f12c5117f0df6681c12c9a710f02
+2026-11-05 04:19:40 [INFO] p2p.node.node: Узел node2: NodeID=10b72d9d497d74201ba6982695c4328bb543f12c5117f0df6681c12c9a710f02
+2026-11-05 04:19:40 [INFO] p2p.identity.identity: Создание новой идентичности в C:\project\ComNetKurs\data\state\e3_4_node3
+2026-11-05 04:19:40 [INFO] p2p.identity.identity: NodeID: e78f865ed702b8a928b854c19f080224e2ee67fbd89404d776ff69f4a0049a3b
+2026-11-05 04:19:40 [INFO] p2p.node.node: Узел node3: NodeID=e78f865ed702b8a928b854c19f080224e2ee67fbd89404d776ff69f4a0049a3b
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Сервер запущен на 127.0.0.1:6300
+2026-11-05 04:19:40 [INFO] p2p.node.node: Узел node0 запущен на 127.0.0.1:6300
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Сервер запущен на 127.0.0.1:6301
+2026-11-05 04:19:40 [INFO] p2p.node.node: Узел node1 запущен на 127.0.0.1:6301
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Сервер запущен на 127.0.0.1:6302
+2026-11-05 04:19:40 [INFO] p2p.node.node: Узел node2 запущен на 127.0.0.1:6302
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Сервер запущен на 127.0.0.1:6303
+2026-11-05 04:19:40 [INFO] p2p.node.node: Узел node3 запущен на 127.0.0.1:6303
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:6301
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:6303
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Подключение к 127.0.0.1:6302
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Отправлен кадр: type=9, request_id=1, payload=651 байт
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 61500)
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Отправлен кадр: type=9, request_id=2, payload=651 байт
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 61501)
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Соединение установлено: ('127.0.0.1', 61502)
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Отправлен кадр: type=9, request_id=3, payload=651 байт
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Получен кадр: type=9, request_id=1, payload=651 байт
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Отправлен кадр: type=10, request_id=1, payload=16 байт
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Получен кадр: type=9, request_id=2, payload=651 байт
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Отправлен кадр: type=10, request_id=2, payload=16 байт
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Получен кадр: type=9, request_id=3, payload=651 байт
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Отправлен кадр: type=10, request_id=3, payload=16 байт
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Принят ответ: request_id=1, type=10
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Принят ответ: request_id=2, type=10
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Принят ответ: request_id=3, type=10
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 61500)
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 61501)
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Соединение закрыто (EOF): ('127.0.0.1', 61502)
+2026-11-05 04:19:40 [INFO] p2p.node.node: Узел node0 остановлен
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 61500) закрыто
+2026-11-05 04:19:40 [INFO] p2p.node.node: Узел node1 остановлен
+2026-11-05 04:19:40 [INFO] p2p.node.node: Узел node2 остановлен
+2026-11-05 04:19:40 [INFO] p2p.node.node: Узел node3 остановлен
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 61501) закрыто
+2026-11-05 04:19:40 [INFO] p2p.transport.connection: Соединение с ('127.0.0.1', 61502) закрыто
