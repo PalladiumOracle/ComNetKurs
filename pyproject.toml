@@ -5,18 +5,20 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "p2p-overlay"
 version = "0.1.0"
-description = "Защищённая оверлейная сеть на основе пиринговых протоколов"
+description = "Защищённая оверлейная сеть передачи данных на основе пиринговых протоколов"
 requires-python = ">=3.11"
 dependencies = [
     "pyyaml>=6.0",
     "cryptography>=42.0",
-    "msgpack>=1.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
+    "msgpack>=1.0",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
 ]
 
 [tool.setuptools.packages.find]
@@ -25,3 +27,4 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

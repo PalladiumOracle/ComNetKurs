@@ -1,10 +1,16 @@
 from __future__ import annotations
 import asyncio
+import hashlib
 import logging
+import secrets
 import ssl
+from collections import OrderedDict
+from dataclasses import replace as dc_replace  
 from pathlib import Path
 from typing import Awaitable, Callable
 from cryptography import x509
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import ed25519
 from cryptography.x509.oid import ExtensionOID
 from p2p.protocol.decoder import StreamDecoder
 from p2p.protocol.frame import Frame
@@ -12,6 +18,39 @@ from p2p.protocol.frame import Frame
 logger = logging.getLogger(__name__)
 FrameHandler = Callable[[Frame, tuple[str, int]], Awaitable[Frame | None]]
 _READ_CHUNK_SIZE = 4096
+_NONCE_SHIFT = 32
+_SEQ_MASK = (1 << 32) - 1
+
+
+class ReplayGuard:
+
+    def __init__(self, max_sessions: int = 10000) -> None:
+        self._max_sessions = max_sessions
+        self._sessions: OrderedDict[tuple[str, int], int] = OrderedDict()
+
+    def check_and_register(
+        self, peer_id: str, session_nonce: int, sequence: int
+    ) -> bool:
+        if session_nonce == 0:
+            return False
+        if sequence == 0 or sequence > _SEQ_MASK:
+            return False
+        key = (peer_id, session_nonce)
+        last = self._sessions.get(key)
+        if last is not None and sequence <= last:
+            return False
+        self._sessions[key] = sequence
+        self._sessions.move_to_end(key)
+        while len(self._sessions) > self._max_sessions:
+            self._sessions.popitem(last=False)
+        return True
+
+
+_REPLAY_GUARD = ReplayGuard()
+
+
+def _ca_path_for(cert_path: Path) -> Path:
+    return Path(cert_path).parent / "ca_cert.pem"
 
 
 def _server_context(cert_path: Path, key_path: Path) -> ssl.SSLContext:
@@ -20,7 +59,12 @@ def _server_context(cert_path: Path, key_path: Path) -> ssl.SSLContext:
     ctx.maximum_version = ssl.TLSVersion.TLSv1_3
     ctx.load_cert_chain(certfile=cert_path, keyfile=key_path)
     ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
+    ctx.verify_mode = ssl.CERT_REQUIRED
+    ca = _ca_path_for(cert_path)
+    if ca.exists():
+        ctx.load_verify_locations(cafile=str(ca))
+    else:
+        logger.warning("TLS: CA-сертификат не найден по пути %s", ca)
     return ctx
 
 
@@ -30,8 +74,37 @@ def _client_context(cert_path: Path, key_path: Path) -> ssl.SSLContext:
     ctx.maximum_version = ssl.TLSVersion.TLSv1_3
     ctx.load_cert_chain(certfile=cert_path, keyfile=key_path)
     ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
+    ctx.verify_mode = ssl.CERT_REQUIRED
+    ca = _ca_path_for(cert_path)
+    if ca.exists():
+        ctx.load_verify_locations(cafile=str(ca))
+    else:
+        logger.warning("TLS: CA-сертификат не найден по пути %s", ca)
     return ctx
+
+
+def get_peer_node_id(ssl_object: ssl.SSLObject) -> bytes:
+    der = ssl_object.getpeercert(binary_form=True)
+    if not der:
+        raise ValueError("Пир не представил сертификат")
+    cert = x509.load_der_x509_certificate(der)
+    pub = cert.public_key()
+    raw = pub.public_bytes(
+        encoding=serialization.Encoding.Raw,
+        format=serialization.PublicFormat.Raw,
+    )
+    node_id = hashlib.sha256(raw).digest()
+    san = cert.extensions.get_extension_for_oid(
+        ExtensionOID.SUBJECT_ALTERNATIVE_NAME
+    ).value
+    san_hex = None
+    for name in san.get_values_for_type(x509.DNSName):
+        if name.startswith("node-"):
+            san_hex = name[len("node-"):]
+            break
+    if san_hex is None or san_hex != node_id.hex():
+        raise ValueError("SAN сертификата не соответствует его публичному ключу")
+    return node_id
 
 
 def _extract_node_id_from_cert(der_cert: bytes) -> str | None:
@@ -53,6 +126,14 @@ def _extract_node_id_from_cert(der_cert: bytes) -> str | None:
         return None
 
 
+def _norm_node_id(value: "str | bytes | None") -> str | None:
+    if value is None:
+        return None
+    if isinstance(value, bytes):
+        return value.hex()
+    return value.lower()
+
+
 async def start_server(
     host: str,
     port: int,
@@ -66,7 +147,7 @@ async def start_server(
     ctx = None
     if tls_cert is not None and tls_key is not None:
         ctx = _server_context(tls_cert, tls_key)
-        logger.info("TLS включён")
+        logger.info("TLS включён (взаимная аутентификация по CA)")
     else:
         logger.info("TLS выключен (используется обычный TCP)")
 
@@ -75,16 +156,11 @@ async def start_server(
         writer: asyncio.StreamWriter,
     ) -> None:
         peer = writer.get_extra_info("peername")
-        if ctx is not None:
-            ssl_object = writer.transport.get_extra_info("ssl_object")
-            client_cert_der = ssl_object.getpeercert(binary_form=True) if ssl_object else None
-            if client_cert_der:
-                node_id = _extract_node_id_from_cert(client_cert_der)
-                logger.info("TLS handshake: клиент NodeID=%s", node_id)
-
+        verified_peer_id: str | None = None
         logger.info("Соединение установлено: %s", peer)
         decoder = StreamDecoder(max_frame_payload=max_frame_payload)
 
+        session_key = f"tcp:{peer[0]}:{peer[1]}" if peer else "tcp:unknown"
         try:
             while True:
                 try:
@@ -98,12 +174,36 @@ async def start_server(
                 if not data:
                     logger.info("Соединение закрыто (EOF): %s", peer)
                     break
+                if ctx is not None and verified_peer_id is None:
+                    ssl_object = writer.transport.get_extra_info("ssl_object")
+                    try:
+                        node_id_bytes = get_peer_node_id(ssl_object)
+                    except Exception as exc:
+                        logger.warning(
+                            "TLS: клиент не прошёл проверку сертификата/NodeID: %s",
+                            exc,
+                        )
+                        break
+                    verified_peer_id = node_id_bytes.hex()
+                    session_key = f"node:{verified_peer_id}"
+                    logger.info("TLS handshake: клиент NodeID=%s", verified_peer_id)
                 try:
                     frames = decoder.feed(data)
                 except ValueError as exc:
                     logger.warning("Ошибка декодирования от %s: %s", peer, exc)
                     break
                 for frame in frames:
+                    session_nonce = frame.header.reserved >> _NONCE_SHIFT
+                    sequence = frame.header.reserved & _SEQ_MASK
+                    if not _REPLAY_GUARD.check_and_register(
+                        session_key, session_nonce, sequence
+                    ):
+                        logger.warning(
+                            "Replay: повтор кадра от %s "
+                            "(nonce=%d, seq=%d) — соединение разорвано",
+                            peer, session_nonce, sequence,
+                        )
+                        break
                     try:
                         response = await on_frame(frame, peer)
                     except Exception as exc:
@@ -139,7 +239,9 @@ async def connect_and_send(
     expected_request_id: int | None = None,
     tls_cert: Path | None = None,
     tls_key: Path | None = None,
-    expected_node_id: str | None = None,
+    expected_node_id: "str | bytes | None" = None,
+    session_nonce: int | None = None,
+    sequence: int = 1,
 ) -> Frame | None:
     ctx = None
     if tls_cert is not None and tls_key is not None:
@@ -159,23 +261,36 @@ async def connect_and_send(
 
     if ctx is not None:
         ssl_object = writer.transport.get_extra_info("ssl_object")
-        server_cert_der = ssl_object.getpeercert(binary_form=True) if ssl_object else None
-        if server_cert_der:
-            server_node_id = _extract_node_id_from_cert(server_cert_der)
-            logger.info("TLS handshake: сервер NodeID=%s", server_node_id)
-            if expected_node_id is not None and server_node_id != expected_node_id:
-                logger.warning(
-                    "TLS: сервер вернул NodeID=%s, ожидался %s - отклоняем",
-                    server_node_id, expected_node_id,
-                )
-                writer.close()
-                await writer.wait_closed()
-                return None
-        else:
-            logger.warning("TLS: сервер без сертификата")
+        try:
+            server_node_id_bytes = get_peer_node_id(ssl_object)
+        except Exception as exc:
+            logger.warning(
+                "TLS: сервер не прошёл проверку сертификата/NodeID: %s", exc,
+            )
             writer.close()
             await writer.wait_closed()
             return None
+        server_node_id = server_node_id_bytes.hex()
+        logger.info("TLS handshake: сервер NodeID=%s", server_node_id)
+        want = _norm_node_id(expected_node_id)
+        if want is not None and server_node_id != want:
+            logger.warning(
+                "TLS: сервер вернул NodeID=%s, ожидался %s - отклоняем",
+                server_node_id, want,
+            )
+            writer.close()
+            await writer.wait_closed()
+            return None
+
+    if session_nonce is None:
+        session_nonce = secrets.randbits(32) or 1
+    wire_reserved = (
+        (session_nonce & 0xFFFFFFFF) << _NONCE_SHIFT
+    ) | (sequence & _SEQ_MASK)
+    frame = dc_replace(
+        frame,
+        header=dc_replace(frame.header, reserved=wire_reserved),
+    )
 
     decoder = StreamDecoder(max_frame_payload=max_frame_payload)
     try:

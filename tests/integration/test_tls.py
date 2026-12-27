@@ -12,11 +12,13 @@ async def two_nodes(tmp_path: Path):
         node_id="node1", host="127.0.0.1", port=6501,
         state_dir=str(tmp_path / "s1"), protocol_version=1,
         max_frame_payload=1048576, connection_timeout=2.0, rpc_timeout=2.0,
+        k_bucket_size=8, alpha=3, lookup_k=8, 
     )
     cfg2 = NodeConfig(
         node_id="node2", host="127.0.0.1", port=6502,
         state_dir=str(tmp_path / "s2"), protocol_version=1,
         max_frame_payload=1048576, connection_timeout=2.0, rpc_timeout=2.0,
+        k_bucket_size=8, alpha=3, lookup_k=8, 
     )
     n1 = Node(cfg1)
     n2 = Node(cfg2)

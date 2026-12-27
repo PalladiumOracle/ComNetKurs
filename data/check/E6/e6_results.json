@@ -1,0 +1,801 @@
+{
+  "checks": {
+    "E6-3 невырожденность после bootstrap (>=80% узлов < N-1)": {
+      "ok": true,
+      "detail": "frac=0.9167, avg=1.83, max=11"
+    },
+    "E6-4 >=30 lookup выполнены": {
+      "ok": true,
+      "detail": "выполнено=30"
+    },
+    "E6-4 lookup успешны (итеративно, из локальных таблиц)": {
+      "ok": true,
+      "detail": "успех=30/30, avg_rpc=11.13"
+    },
+    "E6-5 lookup работает после отказа центра": {
+      "ok": true,
+      "detail": "успех=10/10"
+    },
+    "E6-3 невырожденность в кольце (>=80%)": {
+      "ok": true,
+      "detail": "frac=1.0, avg=1.0, max=1"
+    },
+    "E6-4 >=30 lookup в кольце": {
+      "ok": true,
+      "detail": ""
+    },
+    "E6-4 lookup в кольце успешны": {
+      "ok": true,
+      "detail": "успех=30/30, avg_rpc=14.53"
+    },
+    "E6-6 lookup устойчив к отказам (>=70% успеха)": {
+      "ok": true,
+      "detail": "база=15/15, после 3 отказов=20/20"
+    }
+  },
+  "scenes": [
+    {
+      "scene": "star_n12",
+      "topology": "star",
+      "n": 12,
+      "degrees_after_bootstrap": {
+        "n": 12,
+        "degrees": [
+          11,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "avg_degree": 1.83,
+        "max_degree": 11,
+        "nodes_below_n_minus_1": 11,
+        "frac_below": 0.9167,
+        "non_degenerate": true
+      },
+      "lookup_stats": [
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 1.034605,
+          "src": "n00",
+          "target": "d9088e73"
+        },
+        {
+          "ok": true,
+          "rpc": 9,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.586731,
+          "src": "n01",
+          "target": "69908c08"
+        },
+        {
+          "ok": true,
+          "rpc": 9,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.680278,
+          "src": "n02",
+          "target": "c75efffc"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.636766,
+          "src": "n03",
+          "target": "c2b9d113"
+        },
+        {
+          "ok": true,
+          "rpc": 9,
+          "iters": 3,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.575644,
+          "src": "n04",
+          "target": "605c8776"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.64895,
+          "src": "n05",
+          "target": "c2b9d113"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.642769,
+          "src": "n06",
+          "target": "605c8776"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.654055,
+          "src": "n07",
+          "target": "7503200b"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.702759,
+          "src": "n08",
+          "target": "c75efffc"
+        },
+        {
+          "ok": true,
+          "rpc": 11,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.713857,
+          "src": "n09",
+          "target": "973ebe72"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.780287,
+          "src": "n10",
+          "target": "8b6e4163"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.769705,
+          "src": "n11",
+          "target": "c2b9d113"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.841305,
+          "src": "n00",
+          "target": "7503200b"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.777898,
+          "src": "n01",
+          "target": "7e435f16"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.774179,
+          "src": "n02",
+          "target": "d9088e73"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.774653,
+          "src": "n03",
+          "target": "df041499"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.845005,
+          "src": "n04",
+          "target": "d9088e73"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.82791,
+          "src": "n05",
+          "target": "c75efffc"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.795935,
+          "src": "n06",
+          "target": "7b266dd5"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.774051,
+          "src": "n07",
+          "target": "8b6e4163"
+        },
+        {
+          "ok": true,
+          "rpc": 11,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.816524,
+          "src": "n08",
+          "target": "69908c08"
+        },
+        {
+          "ok": true,
+          "rpc": 11,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.692507,
+          "src": "n09",
+          "target": "7b266dd5"
+        },
+        {
+          "ok": true,
+          "rpc": 11,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.717612,
+          "src": "n10",
+          "target": "8b6e4163"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.76966,
+          "src": "n11",
+          "target": "7b266dd5"
+        },
+        {
+          "ok": true,
+          "rpc": 11,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.696671,
+          "src": "n00",
+          "target": "c2b9d113"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.762219,
+          "src": "n01",
+          "target": "d9088e73"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.825263,
+          "src": "n02",
+          "target": "69908c08"
+        },
+        {
+          "ok": true,
+          "rpc": 11,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.689854,
+          "src": "n03",
+          "target": "973ebe72"
+        },
+        {
+          "ok": true,
+          "rpc": 12,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.752756,
+          "src": "n04",
+          "target": "df041499"
+        },
+        {
+          "ok": true,
+          "rpc": 11,
+          "iters": 4,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.782923,
+          "src": "n05",
+          "target": "7b266dd5"
+        }
+      ],
+      "lookup_ok": 30,
+      "avg_rpc": 11.13,
+      "post_center_failure": {
+        "lookup_stats": [
+          {
+            "ok": true,
+            "rpc": 12,
+            "iters": 4,
+            "found": 8,
+            "best_xor": 0,
+            "latency": 2.797606
+          },
+          {
+            "ok": true,
+            "rpc": 12,
+            "iters": 4,
+            "found": 8,
+            "best_xor": 0,
+            "latency": 2.704462
+          },
+          {
+            "ok": true,
+            "rpc": 12,
+            "iters": 4,
+            "found": 8,
+            "best_xor": 0,
+            "latency": 2.812291
+          },
+          {
+            "ok": true,
+            "rpc": 12,
+            "iters": 4,
+            "found": 8,
+            "best_xor": 0,
+            "latency": 2.99338
+          },
+          {
+            "ok": true,
+            "rpc": 12,
+            "iters": 4,
+            "found": 8,
+            "best_xor": 0,
+            "latency": 2.721574
+          },
+          {
+            "ok": true,
+            "rpc": 12,
+            "iters": 4,
+            "found": 8,
+            "best_xor": 0,
+            "latency": 2.84901
+          },
+          {
+            "ok": true,
+            "rpc": 12,
+            "iters": 4,
+            "found": 8,
+            "best_xor": 0,
+            "latency": 2.721505
+          },
+          {
+            "ok": true,
+            "rpc": 12,
+            "iters": 4,
+            "found": 8,
+            "best_xor": 0,
+            "latency": 2.781519
+          },
+          {
+            "ok": true,
+            "rpc": 12,
+            "iters": 4,
+            "found": 8,
+            "best_xor": 0,
+            "latency": 2.935323
+          },
+          {
+            "ok": true,
+            "rpc": 11,
+            "iters": 4,
+            "found": 8,
+            "best_xor": 0,
+            "latency": 3.132573
+          }
+        ],
+        "ok": 10
+      }
+    },
+    {
+      "scene": "ring_n15",
+      "topology": "ring",
+      "n": 15,
+      "degrees_after_bootstrap": {
+        "n": 15,
+        "degrees": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "avg_degree": 1.0,
+        "max_degree": 1,
+        "nodes_below_n_minus_1": 15,
+        "frac_below": 1.0,
+        "non_degenerate": true
+      },
+      "lookup_stats": [
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 14,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.966465,
+          "src": "n00",
+          "target": "de94161a"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 13,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.970381,
+          "src": "n01",
+          "target": "fab84f7a"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 12,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 1.037836,
+          "src": "n02",
+          "target": "945273b8"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 11,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.961987,
+          "src": "n03",
+          "target": "20508946"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 10,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.956867,
+          "src": "n04",
+          "target": "d10da29f"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 10,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.971639,
+          "src": "n05",
+          "target": "e71e38ee"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 10,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.96043,
+          "src": "n06",
+          "target": "119ea833"
+        },
+        {
+          "ok": true,
+          "rpc": 13,
+          "iters": 6,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.973031,
+          "src": "n07",
+          "target": "d10da29f"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 6,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.963093,
+          "src": "n08",
+          "target": "bc139e54"
+        },
+        {
+          "ok": true,
+          "rpc": 13,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.916694,
+          "src": "n09",
+          "target": "f7598ec6"
+        },
+        {
+          "ok": true,
+          "rpc": 13,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.833123,
+          "src": "n10",
+          "target": "96f3dfd7"
+        },
+        {
+          "ok": true,
+          "rpc": 13,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.835341,
+          "src": "n11",
+          "target": "fab84f7a"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.95749,
+          "src": "n12",
+          "target": "7e56d56f"
+        },
+        {
+          "ok": true,
+          "rpc": 14,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.896964,
+          "src": "n13",
+          "target": "de94161a"
+        },
+        {
+          "ok": true,
+          "rpc": 14,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.896258,
+          "src": "n14",
+          "target": "b47a10d5"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.964464,
+          "src": "n00",
+          "target": "119ea833"
+        },
+        {
+          "ok": true,
+          "rpc": 14,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.89913,
+          "src": "n01",
+          "target": "f7598ec6"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 1.040798,
+          "src": "n02",
+          "target": "bc139e54"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.946425,
+          "src": "n03",
+          "target": "bc139e54"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.960561,
+          "src": "n04",
+          "target": "fab84f7a"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.954935,
+          "src": "n05",
+          "target": "945273b8"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.960854,
+          "src": "n06",
+          "target": "f7598ec6"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.961921,
+          "src": "n07",
+          "target": "b47a10d5"
+        },
+        {
+          "ok": true,
+          "rpc": 14,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.900187,
+          "src": "n08",
+          "target": "6272cdda"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 1.020654,
+          "src": "n09",
+          "target": "20508946"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.955778,
+          "src": "n10",
+          "target": "e71e38ee"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.957977,
+          "src": "n11",
+          "target": "fab84f7a"
+        },
+        {
+          "ok": true,
+          "rpc": 15,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.955957,
+          "src": "n12",
+          "target": "b47a10d5"
+        },
+        {
+          "ok": true,
+          "rpc": 14,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.89571,
+          "src": "n13",
+          "target": "b47a10d5"
+        },
+        {
+          "ok": true,
+          "rpc": 14,
+          "iters": 5,
+          "found": 8,
+          "best_xor": 0,
+          "latency": 0.891215,
+          "src": "n14",
+          "target": "b47a10d5"
+        }
+      ],
+      "lookup_ok": 30,
+      "avg_rpc": 14.53
+    },
+    {
+      "scene": "failure_n12",
+      "n": 12,
+      "victims": [
+        "n08",
+        "n10",
+        "n05"
+      ],
+      "baseline_ok": 15,
+      "baseline_total": 15,
+      "post_ok": 20,
+      "post_total": 20
+    }
+  ]
+}

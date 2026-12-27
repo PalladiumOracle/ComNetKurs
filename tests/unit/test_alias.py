@@ -39,7 +39,7 @@ def test_alias_dht_key_deterministic() -> None:
 
 def test_alias_dht_key_known_vector() -> None:
     key = alias_dht_key("john")
-    expected = hashlib.sha256(b"john").digest()
+    expected = hashlib.sha256(b"alias:" + b"john").digest()
     assert key == expected
 
 def test_create_and_verify_alias(identity) -> None:

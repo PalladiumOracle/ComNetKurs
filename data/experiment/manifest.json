@@ -1,0 +1,40 @@
+{
+  "generated_at": 1798158820.4579427,
+  "files": [
+    {
+      "name": "convergence_raw.csv",
+      "path": "data\\experiment\\raw\\convergence_raw.csv",
+      "sha256": "d0d993a228dfb8f7ef485819cf339ccac9548ae174fc36201d8430f2af68413b",
+      "bytes": 1767,
+      "lines": 50
+    },
+    {
+      "name": "holder_failure_raw.csv",
+      "path": "data\\experiment\\raw\\holder_failure_raw.csv",
+      "sha256": "40c0702a3ec4bec9eaa49b4eddd4567c2ba6964496630da0eabd5f98b6c76822",
+      "bytes": 173,
+      "lines": 5
+    },
+    {
+      "name": "lookups_raw.csv",
+      "path": "data\\experiment\\raw\\lookups_raw.csv",
+      "sha256": "0ceefa02328cef57d23f2c026c7a4713d1d078befe91eb4fea0605b4167723be",
+      "bytes": 1052,
+      "lines": 30
+    },
+    {
+      "name": "relay_failure_raw.csv",
+      "path": "data\\experiment\\raw\\relay_failure_raw.csv",
+      "sha256": "176e38fc0047b1ab9a128bdb4f9756ecad729985a3f2d7bf20253b2433a38277",
+      "bytes": 183,
+      "lines": 5
+    },
+    {
+      "name": "transfers_raw.csv",
+      "path": "data\\experiment\\raw\\transfers_raw.csv",
+      "sha256": "6c4b83efb501fc51bee83d78e5c7ed2563a0ffbb3ff83849b9683cb2cd3da5c3",
+      "bytes": 1383,
+      "lines": 30
+    }
+  ]
+}

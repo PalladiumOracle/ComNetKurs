@@ -19,13 +19,8 @@ def make_frame(rid: int, payload: bytes = b"data", type_: int = FRAME_TYPE_DATA)
 
 @pytest.mark.asyncio
 async def test_ignores_wrong_request_id_then_accepts_correct() -> None:
-    server = None
-    
-    async def malicious_handler(frame: Frame) -> Frame | None:
-        return None
-
     async def custom_client_handler(reader, writer):
-        await reader.read(24) 
+        await reader.read(24)
         bad = make_frame(999, b"bad")
         writer.write(bad.encode())
         await writer.drain()

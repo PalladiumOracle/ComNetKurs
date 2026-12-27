@@ -1,0 +1,6 @@
+series,n,success,success_rate,mean_latency_ms,p95_latency_ms,mean_iters,dead_excluded
+convergence,50,50/50,1.0,660.75,773.83,3.8,
+lookups,30,30/30,1.0,801.35,885.32,4.0,
+holder_failure,5,5/5,1.0,3114.02,4339.76,,
+relay_failure,5,5/5,1.0,2917.91,2976.35,,5/5
+transfers,30,30/30,1.0,738.59,2169.43,,

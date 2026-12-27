@@ -1,8 +1,11 @@
+"""Итеративный lookup (Kademlia)."""
 from __future__ import annotations
+
 import asyncio
 import logging
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
+
 from p2p.dht.routing import Contact
 from p2p.dht.xor import xor_distance
 
@@ -10,8 +13,7 @@ if TYPE_CHECKING:
     from p2p.node.node import Node
 
 logger = logging.getLogger(__name__)
-ALPHA = 3      
-K = 8          
+
 
 @dataclass
 class LookupCandidate:
@@ -19,10 +21,13 @@ class LookupCandidate:
     queried: bool = False
     responded: bool = False
 
+
 class IterativeLookup:
-    def __init__(self, node: Node, target_id: bytes) -> None:
+    def __init__(self, node: Node, target_id: bytes, alpha: int, k: int) -> None:
         self.node = node
         self.target_id = target_id
+        self.alpha = alpha
+        self.k = k
         self.candidates: list[LookupCandidate] = []
         self.rpc_count = 0
         self.iterations = 0
@@ -32,7 +37,7 @@ class IterativeLookup:
             self._add_candidate(c)
 
         while True:
-            to_query = self._pick_next(ALPHA)
+            to_query = self._pick_next(self.alpha)
             if not to_query:
                 break
 
@@ -42,16 +47,14 @@ class IterativeLookup:
                 self.iterations, len(to_query),
             )
 
-            tasks = [
-                self._query_one(cand) for cand in to_query
-            ]
+            tasks = [self._query_one(cand) for cand in to_query]
             await asyncio.gather(*tasks)
 
         responded = [c.contact for c in self.candidates if c.responded]
         responded.sort(
             key=lambda c: xor_distance(self.target_id, c.node_id)
         )
-        return responded[:K]
+        return responded[: self.k]
 
     def _add_candidate(self, contact: Contact) -> None:
         for cand in self.candidates:
@@ -74,7 +77,7 @@ class IterativeLookup:
         try:
             contacts_dicts = await self.node.find_node(
                 cand.contact.host, cand.contact.port,
-                self.target_id, limit=K,
+                self.target_id, limit=self.k,
             )
             cand.responded = True
             for d in contacts_dicts:

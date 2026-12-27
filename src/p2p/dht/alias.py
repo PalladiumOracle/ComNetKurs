@@ -19,7 +19,7 @@ def normalize_alias(alias: str) -> str:
     return normalized
 
 def alias_dht_key(alias: str) -> bytes:
-    return hashlib.sha256(normalize_alias(alias).encode("utf-8")).digest()
+    return hashlib.sha256(b"alias:" + normalize_alias(alias).encode("utf-8")).digest()
 
 @dataclass(frozen=True)
 class AliasData:
@@ -92,5 +92,12 @@ def validate_alias(record: AliasRecord, existing: AliasRecord | None = None) -> 
         record.data.public_key, record.signature, record.data.canonical_bytes(),
     ):
         raise AliasError("Подпись псевдонима не прошла проверку")
-    if existing is not None and existing.owner_id != record.owner_id:
-        raise AliasError(f"Псевдоним '{record.alias}' уже занят")
+    if existing is not None:
+        if existing.owner_id != record.owner_id:
+            raise AliasError(f"Псевдоним '{record.alias}' уже занят")
+        if record.data.sequence_number < existing.data.sequence_number:
+            raise AliasError(
+                "Откат sequence_number запрещён: "
+                f"{record.data.sequence_number} < {existing.data.sequence_number}"
+            )
+

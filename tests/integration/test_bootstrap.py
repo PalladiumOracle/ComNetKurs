@@ -52,7 +52,12 @@ async def test_bootstrap_survives_seed_failure(five_nodes) -> None:
             public_key=seed.identity.public_key_bytes,
             host="127.0.0.1", port=5400,
         )]
-        lookup = IterativeLookup(nodes[i], target)
+        lookup = IterativeLookup(
+            nodes[i], target,
+            alpha=nodes[i].config.alpha,
+            k=nodes[i].config.lookup_k,
+        )
+
         found = await lookup.run(bootstrap)
         for c in found:
             if c.node_id != nodes[i].identity.node_id:
@@ -62,7 +67,11 @@ async def test_bootstrap_survives_seed_failure(five_nodes) -> None:
         bootstrap = nodes[i].routing.all_contacts()
         if not bootstrap:
             continue
-        lookup = IterativeLookup(nodes[i], target)
+        lookup = IterativeLookup(
+            nodes[i], target,
+            alpha=nodes[i].config.alpha,
+            k=nodes[i].config.lookup_k,
+        )
         found = await lookup.run(bootstrap)
         for c in found:
             if c.node_id != nodes[i].identity.node_id:
@@ -72,7 +81,12 @@ async def test_bootstrap_survives_seed_failure(five_nodes) -> None:
         assert len(contacts) > 1, f"node{i} вырожден: {len(contacts)} контактов"
     target = nodes[4].identity.node_id
     bootstrap = nodes[1].routing.all_contacts()
-    lookup_before = IterativeLookup(nodes[1], target)
+    lookup_before = IterativeLookup(
+        nodes[1], target,
+        alpha=nodes[1].config.alpha,
+        k=nodes[1].config.lookup_k,
+    )
+
     found_before = await lookup_before.run(bootstrap)
     assert len(found_before) > 0
     assert target in [c.node_id for c in found_before]
@@ -81,7 +95,12 @@ async def test_bootstrap_survives_seed_failure(five_nodes) -> None:
         c for c in nodes[1].routing.all_contacts()
         if c.node_id != seed.identity.node_id
     ]
-    lookup_after = IterativeLookup(nodes[1], target)
+    lookup_after = IterativeLookup(
+        nodes[1], target,
+        alpha=nodes[1].config.alpha,
+        k=nodes[1].config.lookup_k,
+    )
+
     found_after = await lookup_after.run(bootstrap_after)
     assert len(found_after) > 0, "lookup после остановки seed не сработал"
     assert target in [c.node_id for c in found_after], (

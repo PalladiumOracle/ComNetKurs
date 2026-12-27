@@ -1,0 +1,19 @@
+check,ok,detail
+E5-1 relay_count>=2,True,retreat=3
+E5-1 нет петель,True,
+E5-1 dest не среди ретрансляторов,True,
+E5-2 состояние ACTIVE,True,
+E5-2 трасса BUILD_STARTED/BUILD_COMPLETED,True,
+E5-5 ack_status==delivered,True,
+E5-5 текст совпадает,True,
+E5-5 получатель получил сообщение,True,
+E5-3 ретранслятор переслал DATA,True,retreat переславших=3
+E5-4 непрозрачность (нет открытого текста у ретрансляторов),True,
+E5-4 ретрансляторы видят ciphertext,True,
+E5-6 доставка после отказа,True,
+E5-6 RELAY_FAILED в трассе,True,"['BUILD_STARTED', 'BUILD_COMPLETED', 'RELAY_FAILED', 'REPLACED']"
+E5-6 переход в DEGRADED,True,
+E5-6 новый туннель активен,True,
+E5-6 мёртвый узел исключён,True,
+E5-7 relay_count==3,True,retreat=3
+E5-7 доставка,True,

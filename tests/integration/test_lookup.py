@@ -55,7 +55,12 @@ async def test_multihop_lookup(three_nodes) -> None:
     a_contact_ids = [c.node_id for c in a_contacts]
     assert node_c.identity.node_id not in a_contact_ids
     target = node_c.identity.node_id
-    lookup = IterativeLookup(node_a, target)
+    lookup = IterativeLookup(
+        node_a, target,
+        alpha=node_a.config.alpha,
+        k=node_a.config.lookup_k,
+    )
+
     bootstrap = [contact_b]  
     found = await lookup.run(bootstrap)
     

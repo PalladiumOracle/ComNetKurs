@@ -1,0 +1,92 @@
+{
+  "generated_at": 1798158429.7405293,
+  "base_nodes": 6,
+  "added_nodes": 4,
+  "total_nodes": 10,
+  "bootstrap_topology": "star",
+  "extension_strategy": "Новые узлы подключаются к 2 случайным существующим узлам (bootstrap-контакты). Далее итеративный lookup распространяет их контакты по сети (alpha=3, k=8). Центральный список не используется.",
+  "nodes": [
+    {
+      "name": "x00",
+      "port": 7301,
+      "role": "base",
+      "bootstrap_contacts": []
+    },
+    {
+      "name": "x01",
+      "port": 7302,
+      "role": "base",
+      "bootstrap_contacts": [
+        "x00:7301"
+      ]
+    },
+    {
+      "name": "x02",
+      "port": 7303,
+      "role": "base",
+      "bootstrap_contacts": [
+        "x00:7301"
+      ]
+    },
+    {
+      "name": "x03",
+      "port": 7304,
+      "role": "base",
+      "bootstrap_contacts": [
+        "x00:7301"
+      ]
+    },
+    {
+      "name": "x04",
+      "port": 7305,
+      "role": "base",
+      "bootstrap_contacts": [
+        "x00:7301"
+      ]
+    },
+    {
+      "name": "x05",
+      "port": 7306,
+      "role": "base",
+      "bootstrap_contacts": [
+        "x00:7301"
+      ]
+    },
+    {
+      "name": "x06",
+      "port": 7307,
+      "role": "added",
+      "bootstrap_contacts": [
+        "x00:7301",
+        "x00:7301"
+      ]
+    },
+    {
+      "name": "x07",
+      "port": 7308,
+      "role": "added",
+      "bootstrap_contacts": [
+        "x00:7301",
+        "x01:7302"
+      ]
+    },
+    {
+      "name": "x08",
+      "port": 7309,
+      "role": "added",
+      "bootstrap_contacts": [
+        "x00:7301",
+        "x02:7303"
+      ]
+    },
+    {
+      "name": "x09",
+      "port": 7310,
+      "role": "added",
+      "bootstrap_contacts": [
+        "x00:7301",
+        "x03:7304"
+      ]
+    }
+  ]
+}

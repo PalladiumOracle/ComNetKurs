@@ -34,13 +34,13 @@ async def test_expired_record_not_returned(two_nodes, monkeypatch) -> None:
     node1, node2, cfg1, cfg2 = two_nodes
     record = create_signed_record(
         node1.identity, host="127.0.0.1", port=6001,
-        sequence_number=1, ttl_seconds=1,
+        sequence_number=1, ttl_seconds=3,
     )
     ok = await node1.store_record(cfg2.host, cfg2.port, record)
     assert ok is True
     result = await node1.find_value(cfg2.host, cfg2.port, record.owner_id)
     assert result["status"] == "found"
-    await asyncio.sleep(2.1)
+    await asyncio.sleep(4.0)
     result = await node1.find_value(cfg2.host, cfg2.port, record.owner_id)
     assert result["status"] != "found", (
         "Истёкшая запись всё ещё возвращается"

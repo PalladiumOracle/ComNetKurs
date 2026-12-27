@@ -6,5 +6,8 @@ protocol_version: 1
 max_frame_payload: 1048576
 connection_timeout: 30.0
 rpc_timeout: 10.0
+k_bucket_size: 8    
+alpha: 3            
+lookup_k: 8
 
 log_level: INFO

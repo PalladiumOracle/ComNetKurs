@@ -1,0 +1,248 @@
+{
+  "checks": {
+    "E7-2 план расширения сгенерирован": {
+      "ok": true,
+      "detail": "узлов в плане: 10"
+    },
+    "E7-3 конфиги стенда сгенерированы": {
+      "ok": true,
+      "detail": "каталог: C:\\Users\\starl\\AppData\\Local\\Temp\\koda-desktop-KuuPTm\\ComNetKurs\\data\\check\\E7\\stand_configs"
+    },
+    "E7-2/E7-3 lookup в расширенной сети (>=80% успеха)": {
+      "ok": true,
+      "detail": "успех=20/20"
+    },
+    "E7-2 новые узлы доступны из базовой сети": {
+      "ok": true,
+      "detail": "найдено=4/4"
+    },
+    "E7-4 файл передан поблочно": {
+      "ok": true,
+      "detail": "блоков=6/6"
+    },
+    "E7-4 корневой SHA-256 совпал": {
+      "ok": true,
+      "detail": ""
+    },
+    "E7-4 дедупликация повторяющихся блоков": {
+      "ok": true,
+      "detail": "уникальных=3 из 6 (ожидалось 3)"
+    },
+    "E7-6 файл доставлен при задержке (целостность)": {
+      "ok": true,
+      "detail": "время=0.328s"
+    },
+    "E7-6 файл доставлен при 30% потерь (повторы)": {
+      "ok": true,
+      "detail": "повторов=4, потеряно пакетов=4"
+    },
+    "E7-6 туннельное сообщение доставлено под netem": {
+      "ok": true,
+      "detail": "повторов=0, ack=delivered"
+    }
+  },
+  "scenes": [
+    {
+      "scene": "extension",
+      "base_n": 6,
+      "add_n": 4,
+      "plan_file": "C:\\Users\\starl\\AppData\\Local\\Temp\\koda-desktop-KuuPTm\\ComNetKurs\\data\\check\\E7\\extension_plan.json",
+      "config_dir": "C:\\Users\\starl\\AppData\\Local\\Temp\\koda-desktop-KuuPTm\\ComNetKurs\\data\\check\\E7\\stand_configs",
+      "lookup_stats": [
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.667352,
+          "src": "x00"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.653672,
+          "src": "x01"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.649951,
+          "src": "x02"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.650923,
+          "src": "x03"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.742372,
+          "src": "x04"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.653071,
+          "src": "x05"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.662428,
+          "src": "x06"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.659904,
+          "src": "x07"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.656851,
+          "src": "x08"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.659304,
+          "src": "x09"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.658779,
+          "src": "x00"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.655192,
+          "src": "x01"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.665618,
+          "src": "x02"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.659006,
+          "src": "x03"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.803215,
+          "src": "x04"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.68794,
+          "src": "x05"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.649761,
+          "src": "x06"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.653591,
+          "src": "x07"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.661733,
+          "src": "x08"
+        },
+        {
+          "ok": true,
+          "rpc": 10,
+          "iters": 4,
+          "found": 8,
+          "latency": 0.653405,
+          "src": "x09"
+        }
+      ],
+      "lookup_ok": 20,
+      "new_nodes_found": 4
+    },
+    {
+      "scene": "file_transfer",
+      "file_name": "e7_file.bin",
+      "file_size": 21480,
+      "total_blocks": 6,
+      "unique_blocks": 3,
+      "root_sha256": "b03dfb19fb88ae8a5202ec387c01173e65609440709eaad8c294e53260e3fb8a",
+      "integrity_ok": true,
+      "duration_sec": 0.631232,
+      "retries": 0
+    },
+    {
+      "scene": "netem",
+      "delay_profile": "delay=30ms jitter=+/-10ms loss=0%",
+      "loss_profile": "delay=0ms jitter=+/-0ms loss=30%",
+      "file_delay": {
+        "duration_sec": 0.327919,
+        "integrity_ok": true,
+        "blocks": 2
+      },
+      "file_loss": {
+        "retries": 4,
+        "packets_dropped": 4,
+        "integrity_ok": true
+      },
+      "tunnel": {
+        "ack_status": "delivered",
+        "tunnel_id": "14c4c9db7da4d272996307096f5920a7",
+        "retries": 0
+      }
+    }
+  ]
+}

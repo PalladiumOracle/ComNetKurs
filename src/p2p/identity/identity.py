@@ -1,26 +1,29 @@
 from __future__ import annotations
 import hashlib
 import logging
-import ssl
+import shutil
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from dataclasses import dataclass
-from pathlib import Path
-from cryptography.hazmat.primitives import serialization, hashes
-from cryptography.hazmat.primitives.asymmetric import ed25519
+
 from cryptography import x509
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import ed25519
 from cryptography.x509.oid import NameOID
+
+from p2p.identity.ca import ensure_ca
 
 logger = logging.getLogger(__name__)
 
+
 @dataclass(frozen=True)
-class Identity:    
+class Identity:
     private_key: ed25519.Ed25519PrivateKey
     public_key_bytes: bytes
-    node_id: bytes   
-    node_id_hex: str 
+    node_id: bytes
+    node_id_hex: str
 
-    def sign(self, data: bytes) -> bytes:        
+    def sign(self, data: bytes) -> bytes:
         return self.private_key.sign(data)
 
     @staticmethod
@@ -32,8 +35,10 @@ class Identity:
         except Exception:
             return False
 
+
 def compute_node_id(public_key_bytes: bytes) -> bytes:
     return hashlib.sha256(public_key_bytes).digest()
+
 
 def load_or_create_identity(state_dir: str | Path) -> Identity:
     state_dir = Path(state_dir)
@@ -78,36 +83,51 @@ def load_or_create_identity(state_dir: str | Path) -> Identity:
     )
 
 
-def create_certificate(identity: Identity, cert_dir: str | Path) -> tuple[Path, Path]:
+def create_certificate(
+    identity: Identity, cert_dir: str | Path, ca_dir: str | Path | None = None,
+) -> tuple[Path, Path]:
     cert_dir = Path(cert_dir)
     cert_dir.mkdir(parents=True, exist_ok=True)
+    if ca_dir is None:
+        ca_dir = cert_dir.parent.parent / "ca"
+
+    ca_cert_path, ca_key_path = ensure_ca(ca_dir)
+    shutil.copyfile(ca_cert_path, cert_dir / "ca_cert.pem")
+
     cert_path = cert_dir / "cert.pem"
     key_path = cert_dir / "key.pem"
-
     if cert_path.exists() and key_path.exists():
         return cert_path, key_path
 
     pub_key = ed25519.Ed25519PublicKey.from_public_bytes(identity.public_key_bytes)
-    subject = issuer = x509.Name([
+    ca_cert = x509.load_pem_x509_certificate(ca_cert_path.read_bytes())
+    ca_key = serialization.load_pem_private_key(ca_key_path.read_bytes(), password=None)
+
+    subject = x509.Name([
         x509.NameAttribute(NameOID.COMMON_NAME, identity.node_id_hex[:16]),
     ])
-
     san = x509.SubjectAlternativeName([
         x509.DNSName(f"node-{identity.node_id_hex}"),
     ])
-
     cert = (
         x509.CertificateBuilder()
         .subject_name(subject)
-        .issuer_name(issuer)
+        .issuer_name(ca_cert.subject)
         .public_key(pub_key)
         .serial_number(x509.random_serial_number())
         .not_valid_before(datetime.now(timezone.utc) - timedelta(minutes=1))
         .not_valid_after(datetime.now(timezone.utc) + timedelta(days=365))
         .add_extension(san, critical=False)
-        .sign(identity.private_key, None)
+        .add_extension(
+            x509.SubjectKeyIdentifier.from_public_key(pub_key),
+            critical=False,
+        )
+        .add_extension(
+            x509.AuthorityKeyIdentifier.from_issuer_public_key(ca_key.public_key()),
+            critical=False,
+        )
+        .sign(ca_key, None)
     )
-
     cert_path.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
     key_path.write_bytes(identity.private_key.private_bytes(
         encoding=serialization.Encoding.PEM,

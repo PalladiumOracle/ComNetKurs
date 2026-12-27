@@ -1,0 +1,212 @@
+{
+  "checks": {
+    "E5-1 relay_count>=2": {
+      "ok": true,
+      "detail": "retreat=3"
+    },
+    "E5-1 нет петель": {
+      "ok": true,
+      "detail": ""
+    },
+    "E5-1 dest не среди ретрансляторов": {
+      "ok": true,
+      "detail": ""
+    },
+    "E5-2 состояние ACTIVE": {
+      "ok": true,
+      "detail": ""
+    },
+    "E5-2 трасса BUILD_STARTED/BUILD_COMPLETED": {
+      "ok": true,
+      "detail": ""
+    },
+    "E5-5 ack_status==delivered": {
+      "ok": true,
+      "detail": ""
+    },
+    "E5-5 текст совпадает": {
+      "ok": true,
+      "detail": ""
+    },
+    "E5-5 получатель получил сообщение": {
+      "ok": true,
+      "detail": ""
+    },
+    "E5-3 ретранслятор переслал DATA": {
+      "ok": true,
+      "detail": "retreat переславших=3"
+    },
+    "E5-4 непрозрачность (нет открытого текста у ретрансляторов)": {
+      "ok": true,
+      "detail": ""
+    },
+    "E5-4 ретрансляторы видят ciphertext": {
+      "ok": true,
+      "detail": ""
+    },
+    "E5-6 доставка после отказа": {
+      "ok": true,
+      "detail": ""
+    },
+    "E5-6 RELAY_FAILED в трассе": {
+      "ok": true,
+      "detail": "['BUILD_STARTED', 'BUILD_COMPLETED', 'RELAY_FAILED', 'REPLACED']"
+    },
+    "E5-6 переход в DEGRADED": {
+      "ok": true,
+      "detail": ""
+    },
+    "E5-6 новый туннель активен": {
+      "ok": true,
+      "detail": ""
+    },
+    "E5-6 мёртвый узел исключён": {
+      "ok": true,
+      "detail": ""
+    },
+    "E5-7 relay_count==3": {
+      "ok": true,
+      "detail": "retreat=3"
+    },
+    "E5-7 доставка": {
+      "ok": true,
+      "detail": ""
+    }
+  },
+  "scenarios": [
+    {
+      "scene": "basic",
+      "tunnel_id": "2cff0eda8141b4f007322a1708991bba",
+      "relays": [
+        "127.0.0.1:6703",
+        "127.0.0.1:6704",
+        "127.0.0.1:6705"
+      ],
+      "dest": "127.0.0.1:6706",
+      "relay_count": 3,
+      "latency_sec": 0.788877,
+      "fsm_trace": [
+        {
+          "ts": 1798155699.948178,
+          "from": "BUILDING",
+          "event": "BUILD_STARTED",
+          "to": "BUILDING",
+          "detail": "relays=3"
+        },
+        {
+          "ts": 1798155700.252229,
+          "from": "BUILDING",
+          "event": "BUILD_COMPLETED",
+          "to": "ACTIVE",
+          "detail": "tunnel_id=2cff0eda"
+        },
+        {
+          "ts": 1798155701.04174,
+          "from": "ACTIVE",
+          "event": "MESSAGE_DELIVERED",
+          "to": "ACTIVE",
+          "detail": "message_id=2186156c"
+        }
+      ],
+      "dest_messages": [
+        {
+          "message_id": "2186156cfd0f0bc649f1fbcf29ba3269",
+          "text": "секретное сообщение SECRET_E5_4a1b",
+          "received_at": 1798155701.0251253,
+          "tunnel_id": "2cff0eda8141b4f007322a1708991bba"
+        }
+      ],
+      "history": [
+        {
+          "message_id": "2186156cfd0f0bc649f1fbcf29ba3269",
+          "tunnel_id": "2cff0eda8141b4f007322a1708991bba",
+          "text": "секретное сообщение SECRET_E5_4a1b",
+          "ack_status": "delivered",
+          "delivered_at": 1798155701.0417325,
+          "counter": 1
+        }
+      ]
+    },
+    {
+      "scene": "recovery",
+      "victim": "r1",
+      "old_tunnel_id": "00d9ce52d55cbe9cfa7d9914191f006e",
+      "old_fsm_trace": [
+        {
+          "ts": 1798155701.296035,
+          "from": "BUILDING",
+          "event": "BUILD_STARTED",
+          "to": "BUILDING",
+          "detail": "relays=3"
+        },
+        {
+          "ts": 1798155701.691117,
+          "from": "BUILDING",
+          "event": "BUILD_COMPLETED",
+          "to": "ACTIVE",
+          "detail": "tunnel_id=00d9ce52"
+        },
+        {
+          "ts": 1798155703.793401,
+          "from": "ACTIVE",
+          "event": "RELAY_FAILED",
+          "to": "DEGRADED",
+          "detail": "нет ответа"
+        },
+        {
+          "ts": 1798155704.060132,
+          "from": "DEGRADED",
+          "event": "REPLACED",
+          "to": "DEAD",
+          "detail": "новый туннель 1e55b67f"
+        }
+      ],
+      "new_relays": [
+        "127.0.0.1:6714",
+        "127.0.0.1:6715",
+        "127.0.0.1:6713"
+      ],
+      "dest_messages": [
+        {
+          "message_id": "b8f41b827aea528afe0a89eca585d1d4",
+          "text": "доставка после отказа ретранслятора",
+          "received_at": 1798155704.5677266,
+          "tunnel_id": "1e55b67fdb6aed437da6a4c697dc30ae"
+        }
+      ]
+    },
+    {
+      "scene": "three_relays",
+      "tunnel_id": "66a9778c93c0923a0a9b2bd3a9756c49",
+      "relays": [
+        "127.0.0.1:6724",
+        "127.0.0.1:6722",
+        "127.0.0.1:6725"
+      ],
+      "relay_count": 3,
+      "fsm_trace": [
+        {
+          "ts": 1798155704.822057,
+          "from": "BUILDING",
+          "event": "BUILD_STARTED",
+          "to": "BUILDING",
+          "detail": "relays=3"
+        },
+        {
+          "ts": 1798155705.088634,
+          "from": "BUILDING",
+          "event": "BUILD_COMPLETED",
+          "to": "ACTIVE",
+          "detail": "tunnel_id=66a9778c"
+        },
+        {
+          "ts": 1798155705.613104,
+          "from": "ACTIVE",
+          "event": "MESSAGE_DELIVERED",
+          "to": "ACTIVE",
+          "detail": "message_id=12805cdb"
+        }
+      ]
+    }
+  ]
+}

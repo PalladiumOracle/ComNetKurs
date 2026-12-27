@@ -1,0 +1,47 @@
+{
+  "generated_at": 1798158693.1922705,
+  "seed": 20261225,
+  "base_port": 7401,
+  "series": {
+    "convergence": {
+      "runs": 5,
+      "n_nodes": 10,
+      "topology": "star",
+      "metric": "успех/итерации/RPC/задержка lookup из каждого узла"
+    },
+    "lookups": {
+      "count": 30,
+      "n_nodes": 12,
+      "topology": "ring+warmup",
+      "metric": "задержка/RPC/итерации lookup"
+    },
+    "holder_failure": {
+      "runs": 5,
+      "n_nodes": 8,
+      "replication_r": 3,
+      "metric": "запись находится после отказа хранителя"
+    },
+    "relay_failure": {
+      "runs": 5,
+      "n_nodes": 6,
+      "min_relays": 2,
+      "metric": "доставка после отказа ретранслятора туннеля"
+    },
+    "transfers": {
+      "count": 30,
+      "sizes_bytes": [
+        8192,
+        32768,
+        131072,
+        524288
+      ],
+      "block_size": 16384,
+      "metric": "целостность SHA-256, задержка, повторы"
+    }
+  },
+  "outputs": {
+    "raw": "data/experiment/raw/*.csv",
+    "manifest": "data/experiment/manifest.json",
+    "stats": "data/experiment/stats.json|stats.csv"
+  }
+}

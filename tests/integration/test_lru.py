@@ -14,6 +14,15 @@ def make_contact(pubkey: bytes, host: str, port: int) -> Contact:
         host=host, port=port,
     )
 
+def make_contact_from_node(node: "Node") -> Contact:
+    return Contact(
+        node_id=node.identity.node_id,
+        public_key=node.identity.public_key_bytes,
+        host=node.config.host,
+        port=node.config.port,
+    )
+
+
 @pytest.mark.asyncio
 async def test_lru_alive_is_kept(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setattr("p2p.dht.routing.bucket_index", lambda local, remote: 0)
